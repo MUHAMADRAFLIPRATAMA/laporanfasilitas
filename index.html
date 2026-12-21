@@ -9,13 +9,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+try {
+  var _t = localStorage.getItem('lfTheme');
+  if (_t === 'dark' || _t === 'light') document.documentElement.setAttribute('data-theme', _t);
+} catch (e) {}
+</script>
 <style>
 :root{
   --bg:#FBF9F4; --surface:#FFFFFF; --ink:#1F1B18; --muted:#6B635B; --line:#E4DED3; --soft:#F3EEE3;
   --accent:#7A1F2B; --accent-ink:#FFFFFF; --gold:#C99A1D;
   --high:#B3261E; --mid:#946400; --low:#2E7D4F;
---font-h:"Merriweather",Georgia,"Times New Roman",serif;
-   --font-b:"Montserrat","Segoe UI",Arial,sans-serif;
+  --blob1:rgba(201,154,29,.34); --blob2:rgba(190,70,90,.20); --blob3:rgba(110,165,225,.30);
+  --st-baru-bg:#F3EEE3; --st-baru-ink:#5C4A26;
+  --st-proses-bg:#FDF1D6; --st-proses-ink:#8A5A00;
+  --st-selesai-bg:#E4F3EA; --st-selesai-ink:#21633D;
+  --btn-grad:linear-gradient(180deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 100%);
+  --btn-grad-hover:linear-gradient(180deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.04) 100%);
+  --btn-shadow:0 6px 16px rgba(122,31,43,.22),inset 0 1px 0 rgba(255,255,255,.45);
+  --btn-shadow-hover:0 10px 22px rgba(122,31,43,.30),inset 0 1px 0 rgba(255,255,255,.55);
+  --btn-text-shadow:0 1px 1px rgba(0,0,0,.18);
+  --btn-soft-grad:linear-gradient(180deg,#FFFFFF 0%,#F3ECE0 100%);
+  --btn-soft-grad-hover:linear-gradient(180deg,#FFFFFF 0%,#EDE2CF 100%);
+  --btn-soft-shadow:0 3px 10px rgba(70,50,30,.08),inset 0 1px 0 rgba(255,255,255,.95);
+  --btn-soft-shadow-hover:0 6px 16px rgba(122,31,43,.14),inset 0 1px 0 #FFFFFF;
+  --btn-gold-grad:linear-gradient(180deg,#FFFBF0 0%,#F4E2B4 100%);
+  --btn-gold-grad-hover:linear-gradient(180deg,#FFFDF7 0%,#EED38E 100%);
+  --btn-gold-shadow:0 4px 12px rgba(201,154,29,.22),inset 0 1px 0 rgba(255,255,255,.95);
+  --btn-gold-shadow-hover:0 7px 18px rgba(201,154,29,.32),inset 0 1px 0 #FFFFFF;
+  --bubble-me-grad:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 100%);
+  --bubble-me-shadow:0 6px 16px rgba(122,31,43,.20),inset 0 1px 0 rgba(255,255,255,.28);
+  --font-h:"Merriweather",Georgia,"Times New Roman",serif;
+  --font-b:"Montserrat","Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -23,6 +48,25 @@
     --bg:#151311; --surface:#1D1A17; --ink:#F2EDE4; --muted:#A89F93; --line:#34302A; --soft:#25211D;
     --accent:#E3B341; --accent-ink:#1A1405; --gold:#E3B341;
     --high:#FF8A7A; --mid:#F0B544; --low:#6CCB95;
+    --blob1:rgba(227,179,65,.20); --blob2:rgba(170,45,70,.30); --blob3:rgba(60,95,170,.26);
+    --st-baru-bg:#2E2922; --st-baru-ink:#DFD2BC;
+    --st-proses-bg:#3D3014; --st-proses-ink:#F2C45A;
+    --st-selesai-bg:#193324; --st-selesai-ink:#7AD69E;
+    --btn-grad:linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,0) 68%,rgba(130,86,0,.22) 100%);
+    --btn-grad-hover:linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.06) 68%,rgba(130,86,0,.18) 100%);
+    --btn-shadow:0 6px 18px rgba(227,179,65,.22),inset 0 1px 0 rgba(255,255,255,.55);
+    --btn-shadow-hover:0 10px 24px rgba(227,179,65,.32),inset 0 1px 0 rgba(255,255,255,.68);
+    --btn-text-shadow:none;
+    --btn-soft-grad:linear-gradient(180deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.02) 100%);
+    --btn-soft-grad-hover:linear-gradient(180deg,rgba(227,179,65,.20) 0%,rgba(255,255,255,.04) 100%);
+    --btn-soft-shadow:0 4px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.14);
+    --btn-soft-shadow-hover:0 6px 18px rgba(0,0,0,.44),inset 0 1px 0 rgba(227,179,65,.32);
+    --btn-gold-grad:linear-gradient(180deg,rgba(227,179,65,.26) 0%,rgba(227,179,65,.08) 100%);
+    --btn-gold-grad-hover:linear-gradient(180deg,rgba(227,179,65,.36) 0%,rgba(227,179,65,.14) 100%);
+    --btn-gold-shadow:0 4px 14px rgba(0,0,0,.36),inset 0 1px 0 rgba(227,179,65,.38);
+    --btn-gold-shadow-hover:0 7px 20px rgba(227,179,65,.22),inset 0 1px 0 rgba(227,179,65,.52);
+    --bubble-me-grad:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 100%);
+    --bubble-me-shadow:0 6px 16px rgba(227,179,65,.18),inset 0 1px 0 rgba(255,255,255,.40);
   }
 }
 :root[data-theme="dark"]{
@@ -30,425 +74,252 @@
   --bg:#151311; --surface:#1D1A17; --ink:#F2EDE4; --muted:#A89F93; --line:#34302A; --soft:#25211D;
   --accent:#E3B341; --accent-ink:#1A1405; --gold:#E3B341;
   --high:#FF8A7A; --mid:#F0B544; --low:#6CCB95;
+  --blob1:rgba(227,179,65,.20); --blob2:rgba(170,45,70,.30); --blob3:rgba(60,95,170,.26);
+  --st-baru-bg:#2E2922; --st-baru-ink:#DFD2BC;
+  --st-proses-bg:#3D3014; --st-proses-ink:#F2C45A;
+  --st-selesai-bg:#193324; --st-selesai-ink:#7AD69E;
+  --btn-grad:linear-gradient(180deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,0) 68%,rgba(130,86,0,.22) 100%);
+  --btn-grad-hover:linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.06) 68%,rgba(130,86,0,.18) 100%);
+  --btn-shadow:0 6px 18px rgba(227,179,65,.22),inset 0 1px 0 rgba(255,255,255,.55);
+  --btn-shadow-hover:0 10px 24px rgba(227,179,65,.32),inset 0 1px 0 rgba(255,255,255,.68);
+  --btn-text-shadow:none;
+  --btn-soft-grad:linear-gradient(180deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.02) 100%);
+  --btn-soft-grad-hover:linear-gradient(180deg,rgba(227,179,65,.20) 0%,rgba(255,255,255,.04) 100%);
+  --btn-soft-shadow:0 4px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.14);
+  --btn-soft-shadow-hover:0 6px 18px rgba(0,0,0,.44),inset 0 1px 0 rgba(227,179,65,.32);
+  --btn-gold-grad:linear-gradient(180deg,rgba(227,179,65,.26) 0%,rgba(227,179,65,.08) 100%);
+  --btn-gold-grad-hover:linear-gradient(180deg,rgba(227,179,65,.36) 0%,rgba(227,179,65,.14) 100%);
+  --btn-gold-shadow:0 4px 14px rgba(0,0,0,.36),inset 0 1px 0 rgba(227,179,65,.38);
+  --btn-gold-shadow-hover:0 7px 20px rgba(227,179,65,.22),inset 0 1px 0 rgba(227,179,65,.52);
+  --bubble-me-grad:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 100%);
+  --bubble-me-shadow:0 6px 16px rgba(227,179,65,.18),inset 0 1px 0 rgba(255,255,255,.40);
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y mandatory;overflow-y:scroll}
-body{margin:0;background:var(--bg) url('logo-fix-512.png') no-repeat center center fixed;background-size:cover;color:var(--ink);font-family:var(--font-b);font-size:17px;line-height:1.65}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-snap-type:none;overflow-y:auto;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vmax 60vmax at 8% 4%,var(--blob1),transparent 65%),
+    radial-gradient(55vmax 55vmax at 96% 20%,var(--blob2),transparent 65%),
+    radial-gradient(60vmax 60vmax at 70% 100%,var(--blob3),transparent 65%)}
 h1,h2,h3{font-family:var(--font-h);font-weight:500;margin:0;line-height:1.15}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-
-header.top{border-top:3px solid var(--gold);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-header.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.logo img{height:38px;width:auto;display:block;border-radius:6px;padding:3px}
-.sun{display:none;color:var(--gold);line-height:0}
-.brand b{font-family:var(--font-h);font-weight:600;font-size:1.05rem;display:block;line-height:1.1}
-.brand small{display:block;color:var(--muted);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase}
-nav{display:flex;gap:22px;font-size:.92rem}
-nav a{text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--accent)}
-.theme{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.85rem}
-@media(max-width:900px){nav{display:none}}
-@media(max-width:480px){.brand small{display:none}}
-
-.hero{padding:64px 24px 56px}
-.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-@media(max-width:900px){.hero .grid{grid-template-columns:1fr;gap:40px}}
-.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
-.hero h1{font-size:clamp(2.5rem,5.6vw,3.9rem);letter-spacing:-.015em}
-.hero h1 em{color:var(--accent);font-style:italic}
-.lead{color:#FFFFFF;font-size:1.12rem;max-width:44ch;margin:22px 0 30px}
-.meta{border-top:1px solid rgba(255,255,255,.45);padding-top:16px;color:#FFFFFF;font-size:.95rem}
-.meta b{color:#FFFFFF;font-weight:600}
-
-.chat{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;height:480px}
-.chat-head{padding:13px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:var(--font-h);font-size:1.1rem}
-.chat-head span{font-family:var(--font-b);color:var(--muted);font-size:.75rem;text-align:left}
-.chat-title{display:flex;flex-direction:column;gap:2px;min-width:0}
-.modesw{display:flex;gap:3px;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--glass);flex:0 0 auto}
-.modesw button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:4px 12px;font:inherit;font-family:var(--font-b);font-size:.74rem;cursor:pointer;white-space:nowrap;transition:color .15s,background .15s}
-.modesw button:hover{color:var(--accent)}
-.modesw button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:86%;padding:10px 14px;border-radius:10px;font-size:.96rem;white-space:pre-wrap;word-wrap:break-word;line-height:1.5}
-.m.bot{background:var(--soft);border-bottom-left-radius:2px;align-self:flex-start}
-.m.me{background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:2px;align-self:flex-end}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px}
-.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.82rem;cursor:pointer}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
-.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
-.chat input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:10px 12px;font:inherit;font-size:.95rem}
-.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
-
-.prev{display:flex;align-items:center;gap:10px;padding:8px 18px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
-.prev[hidden]{display:none}
-.prev img{height:40px;width:40px;object-fit:cover;border-radius:4px}
-.prev span{flex:1}
-.thumb{height:44px;width:60px;object-fit:cover;border-radius:4px;cursor:zoom-in;display:block;border:1px solid var(--line)}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px;cursor:zoom-out}
-.lb[hidden]{display:none}
-.lb img{max-width:100%;max-height:100%;border-radius:6px}
-.sec{padding:72px 0;border-top:1px solid var(--line)}
-.sec .grid{display:grid;grid-template-columns:230px 1fr;gap:48px}
-@media(max-width:820px){.sec .grid{grid-template-columns:1fr;gap:24px}.sec{padding:52px 0}}
-.sec h2{font-size:1.9rem}
-.no{display:block;color:var(--gold);font-family:var(--font-h);font-style:italic;font-size:1.05rem;margin-bottom:6px}
-.sec .intro{color:var(--muted);margin:10px 0 0;font-size:.95rem}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-@media(max-width:640px){.cols{grid-template-columns:1fr;gap:28px}}
-.col h3{font-size:1.3rem;padding-top:14px;border-top:2px solid var(--gold);margin-bottom:10px}
-.col.out h3{border-top-color:var(--line)}
-.col p{margin:0;color:var(--muted)}
-.plain{list-style:none;margin:0;padding:0}
-.plain li{padding:10px 0;border-bottom:1px solid var(--line)}
-.plain li:last-child{border-bottom:0}
-.stack>*+*{margin-top:30px}
-
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.filters .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
-.tbl th,.tbl td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.tbl tr:last-child td{border-bottom:0}
-.urg{font-weight:600}
-.urg.Tinggi{color:var(--high)}.urg.Sedang{color:var(--mid)}.urg.Rendah{color:var(--low)}
-.empty{padding:20px;color:var(--muted)}
-
-.weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-@media(max-width:820px){.weeks{grid-template-columns:1fr;gap:26px}}
-.wk{border-top:2px solid var(--gold);padding-top:14px}
-.wk small{color:var(--accent);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
-.wk h3{font-size:1.25rem;margin:6px 0 8px}
-.wk p{margin:0;color:var(--muted);font-size:.96rem}
-.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:30px}
-@media(max-width:640px){.tools{grid-template-columns:1fr}}
-.tools div{padding:12px 0;border-top:1px solid var(--line)}
-.tools b{font-weight:600}
-.tools span{display:block;color:var(--muted);font-size:.93rem}
-
-.person{display:grid;grid-template-columns:1.2fr 1.4fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.person:first-child{border-top:1px solid var(--line)}
-@media(max-width:640px){.person{grid-template-columns:1fr;gap:2px}}
-.person b{font-family:var(--font-h);font-weight:500;font-size:1.15rem}
-.person .role{color:var(--accent);font-size:.93rem}
-.person .nim{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
-
-footer{border-top:3px solid var(--gold);padding:36px 0 54px;color:var(--muted);font-size:.9rem}
-footer .row{display:flex;gap:14px;align-items:center;margin-bottom:10px}
-footer .sun{display:block}
-footer b{font-family:var(--font-h);font-weight:600;font-size:1.1rem;color:var(--ink);display:block;line-height:1.2}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}.hero,.sec .grid>*,.col,.wk,.tools div,.person,.slide-el,footer{opacity:1!important;transform:none!important;transition:none!important}}
-
-/* ============ Tampilan kaca bening (glass) ============ */
-:root{
-  --glass:rgba(255,255,255,.46); --glass-strong:rgba(255,255,255,.66); --glass-input:rgba(255,255,255,.62);
-  --glass-border:rgba(255,255,255,.75); --hair:rgba(110,90,70,.14); --surface-solid:#FFFFFF;
-  --glass-shadow:0 8px 30px rgba(70,50,30,.10), inset 0 1px 0 rgba(255,255,255,.85);
-  --blob1:rgba(201,154,29,.34); --blob2:rgba(190,70,90,.20); --blob3:rgba(110,165,225,.30);
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --glass:rgba(48,43,38,.42); --glass-strong:rgba(34,30,27,.62); --glass-input:rgba(20,18,16,.45);
-    --glass-border:rgba(255,255,255,.14); --hair:rgba(255,255,255,.08); --surface-solid:#1D1A17;
-    --glass-shadow:0 10px 34px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.10);
-    --blob1:rgba(227,179,65,.20); --blob2:rgba(170,45,70,.30); --blob3:rgba(60,95,170,.26);
-  }
-}
-:root[data-theme="dark"]{
-  --glass:rgba(48,43,38,.42); --glass-strong:rgba(34,30,27,.62); --glass-input:rgba(20,18,16,.45);
-  --glass-border:rgba(255,255,255,.14); --hair:rgba(255,255,255,.08); --surface-solid:#1D1A17;
-  --glass-shadow:0 10px 34px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.10);
-  --blob1:rgba(227,179,65,.20); --blob2:rgba(170,45,70,.30); --blob3:rgba(60,95,170,.26);
-}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(55vmax 55vmax at 10% 6%, var(--blob1), transparent 62%),
-    radial-gradient(50vmax 50vmax at 94% 16%, var(--blob2), transparent 62%),
-    radial-gradient(58vmax 58vmax at 68% 98%, var(--blob3), transparent 62%)}
-.chat,.tblwrap,.col,.wk,.tools div,.person{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);border-radius:22px}
-.theme,.chip{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow);border-radius:999px}
-header.top{background:var(--glass-strong);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--glass-border);border-top:2px solid var(--gold);box-shadow:0 4px 24px rgba(70,50,30,.06)}
-.chat{border-radius:26px;overflow:hidden}
-.chat-head{border-bottom:1px solid var(--hair)}
-.chat form{border-top:1px solid var(--hair)}
-.msgs{scrollbar-width:thin}
-.m{border-radius:20px}
-.m.bot{background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);border-bottom-left-radius:6px}
-.m.me{background:var(--accent);box-shadow:0 6px 16px rgba(122,31,43,.22), inset 0 1px 0 rgba(255,255,255,.28);border-bottom-right-radius:6px}
-.chat input{background:var(--glass-input);border:1px solid var(--line);border-radius:16px;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
-.btn{border-radius:16px;background-image:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0));box-shadow:0 6px 16px rgba(122,31,43,.22), inset 0 1px 0 rgba(255,255,255,.45)}
-.chip{padding:5px 13px}
-.filters .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}
-.prev{border-top:1px solid var(--hair)}
-.tblwrap{border-radius:22px}
-.tbl th,.tbl td{border-bottom:1px solid var(--hair)}
-.thumb{border-radius:10px;border:1px solid var(--glass-border)}
-.col{padding:22px 24px}
-.col h3{border-top:0;padding-top:0}
-.col.out{border-style:dashed}
-.plain li{border-bottom:1px solid var(--hair)}
-.wk{padding:22px 24px;border-top:1px solid var(--glass-border)}
-.tools{gap:12px 16px}
-.tools div{padding:16px 18px;border-top:1px solid var(--glass-border)}
-.person{padding:14px 20px;margin-bottom:10px;border-radius:18px}
-.person:first-child{border-top:1px solid var(--glass-border)}
-.sec{border-top:1px solid var(--hair)}
-footer{border-top:1px solid var(--hair)}
-.lb{background:rgba(10,8,6,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.lb img{border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.chat,.tblwrap,.col,.wk,.tools div,.person,.theme,.chip,header.top,.m.bot{background:var(--surface-solid)}}
-@media (prefers-reduced-transparency:reduce){.chat,.tblwrap,.col,.wk,.tools div,.person,.theme,.chip,header.top,.m.bot{background:var(--surface-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
-nav a,.theme{white-space:nowrap}
-
-@media(max-width:600px){
-  body{font-size:15px;overflow-x:hidden}
-  .wrap{padding:0 16px}
-  header.top .wrap{height:56px;gap:8px}
-  .brand{gap:8px;min-width:0}
-  .logo img{height:30px}
-  .brand b{font-size:.88rem}
-  .theme{padding:5px 9px;font-size:.72rem}
-  .hero{padding:34px 16px 28px;min-height:calc(100vh - 56px)}
-  .hero .grid{gap:24px}
-  .eyebrow{font-size:.62rem;letter-spacing:.1em;margin-bottom:12px}
-  .eyebrow::before{width:20px}
-  .hero h1{font-size:clamp(2rem,10vw,2.8rem)}
-  .lead{font-size:.92rem;line-height:1.55;margin:16px 0 22px}
-  .meta{font-size:.78rem;line-height:1.55;padding-top:12px}
-  .chat{height:390px;border-radius:18px}
-  .chat-head{padding:10px 13px;font-size:.92rem}
-  .chat-head span{font-size:.62rem}
-  .modesw{padding:2px;gap:2px}
-  .modesw button{padding:3px 8px;font-size:.64rem}
-  .msgs{padding:12px;gap:8px}
-  .m{font-size:.82rem;padding:8px 10px}
-  .chips{padding:0 12px 8px}
-  .chip{padding:4px 9px;font-size:.7rem}
-  .chat form{gap:5px;padding:8px}
-  .chat input{padding:8px;font-size:.78rem}
-  .btn{padding:8px 11px;font-size:.78rem}
-  .sec{padding:40px 0;min-height:100vh}
-  .sec .grid{gap:18px}
-  .sec h2{font-size:1.55rem}
-  .sec .intro{font-size:.82rem}
-  .cols{gap:16px}
-  .col{padding:16px 18px}
-  .col h3{font-size:1.05rem}
-  .col p,.plain li,.wk p{font-size:.82rem}
-  .weeks{gap:14px}
-  .wk{padding:16px 18px}
-  .wk h3{font-size:1.05rem}
-  .tools{gap:8px}
-  .tools div{padding:12px 14px}
-  .person{grid-template-columns:1fr;gap:1px;padding:11px 14px;margin-bottom:7px}
-  .person b{font-size:.95rem}
-  .person .role{font-size:.76rem}
-  .person .nim{font-size:.7rem}
-  footer{padding:28px 0 40px;font-size:.75rem}
-}
-
-/* ============ PPT-style slide transitions ============ */
-.hero,
-.sec,
-footer{
-  scroll-snap-align:start;
-  scroll-snap-stop:always;
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-}
-footer{min-height:auto;scroll-snap-align:end}
-
-.slide-el{
-  opacity:0;
-  transform:translateY(60px);
-  transition:opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
-}
-.slide-el.vis{
-  opacity:1;
-  transform:translateY(0);
-}
-.slide-el:nth-child(2){transition-delay:.12s}
-.slide-el:nth-child(3){transition-delay:.24s}
-.slide-el:nth-child(4){transition-delay:.36s}
-.slide-el:nth-child(5){transition-delay:.48s}
-
-.sec .grid > *{
-  opacity:0;
-  transform:translateY(50px);
-  transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
-}
-.sec.in-view .grid > *{
-  opacity:1;
-  transform:translateY(0);
-}
-.sec .grid > *:nth-child(2){transition-delay:.18s}
-
-.cols > .col,
-.weeks > .wk,
-.tools > div,
-.person{
-  opacity:0;
-  transform:translateY(40px) scale(.97);
-  transition:opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
-}
-.sec.in-view .col:nth-child(1){transition-delay:.25s}
-.sec.in-view .col:nth-child(2){transition-delay:.4s}
-.sec.in-view .wk:nth-child(1){transition-delay:.2s}
-.sec.in-view .wk:nth-child(2){transition-delay:.35s}
-.sec.in-view .wk:nth-child(3){transition-delay:.5s}
-.sec.in-view .tools div:nth-child(1){transition-delay:.2s}
-.sec.in-view .tools div:nth-child(2){transition-delay:.3s}
-.sec.in-view .tools div:nth-child(3){transition-delay:.4s}
-.sec.in-view .tools div:nth-child(4){transition-delay:.5s}
-.sec.in-view .person:nth-child(1){transition-delay:.15s}
-.sec.in-view .person:nth-child(2){transition-delay:.25s}
-.sec.in-view .person:nth-child(3){transition-delay:.35s}
-.sec.in-view .person:nth-child(4){transition-delay:.45s}
-.sec.in-view .person:nth-child(5){transition-delay:.55s}
-.sec.in-view .col,
-.sec.in-view .wk,
-.sec.in-view .tools div,
-.sec.in-view .person{
-  opacity:1;
-  transform:translateY(0) scale(1);
-}
-
-.hero{
-  opacity:0;
-  transform:scale(.96);
-  transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1);
-}
-.hero.in-view{
-  opacity:1;
-  transform:scale(1);
-}
-
-footer{
-  opacity:0;
-  transform:translateY(30px);
-  transition:opacity .6s ease, transform .6s ease;
-}
-footer.in-view{
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* ============ UI/UX refinement ============ */
-/* Gunakan alur scroll biasa agar seluruh konten selalu dapat dibaca. */
-html{scroll-behavior:smooth;scroll-snap-type:none;overflow-y:auto;scroll-padding-top:92px}
-body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:hidden}
-body::before{background:radial-gradient(60vmax 60vmax at 8% 4%,var(--blob1),transparent 65%),radial-gradient(55vmax 55vmax at 96% 20%,var(--blob2),transparent 65%),radial-gradient(60vmax 60vmax at 70% 100%,var(--blob3),transparent 65%)}
-.wrap{max-width:1160px;padding:0 28px}
+.nowrap{white-space:nowrap}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
 
 /* Header dan navigasi */
-header.top{background:var(--surface);border-top:3px solid var(--gold);border-bottom:1px solid var(--line);box-shadow:0 4px 20px rgba(31,27,24,.06)}
-header.top .wrap{position:relative;min-height:72px;height:auto}
-.brand{gap:12px}
-.brand b{font-size:1.1rem}
-.brand small{font-size:.62rem;letter-spacing:.06em}
-.logo img{height:42px;object-fit:contain}
-:root[data-theme="dark"] .logo img{filter:brightness(0) invert(1);opacity:.92}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo img{filter:brightness(0) invert(1);opacity:.92}}
-nav{gap:20px;align-items:center}
-nav a{padding:8px 0;font-size:.86rem;font-weight:500}
+header.top{position:sticky;top:0;z-index:10;background:var(--surface);border-top:3px solid var(--gold);border-bottom:1px solid var(--line);box-shadow:0 4px 20px rgba(31,27,24,.06)}
+header.top .wrap{position:relative;display:flex;align-items:center;gap:18px;min-height:72px;height:auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.logo{display:flex;align-items:center;flex:0 0 auto}
+.logo img{height:42px;width:auto;display:block;object-fit:contain;border-radius:6px;padding:3px}
+.logo .logo-dark{display:none}
+:root[data-theme="dark"] .logo .logo-light{display:none}
+:root[data-theme="dark"] .logo .logo-dark{display:block}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .logo .logo-light{display:none}
+  :root:not([data-theme="light"]) .logo .logo-dark{display:block}
+}
+.brand b{font-family:var(--font-h);font-weight:600;font-size:1.1rem;display:block;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+nav{display:flex;align-items:center;gap:20px;font-size:.86rem}
+nav a{text-decoration:none;color:var(--muted);padding:8px 0;font-weight:500;white-space:nowrap}
 nav a:hover{color:var(--accent)}
-.theme,.menu-toggle{min-height:40px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
-.theme:hover,.menu-toggle:hover{border-color:var(--accent);color:var(--accent)}
-.menu-toggle{display:none;align-items:center;justify-content:center}
+.head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 
-/* Hero: gambar kampus hanya aksen, bukan latar belakang teks. */
-.hero{position:relative;isolation:isolate;display:block;min-height:0;margin:32px auto 0;padding:56px;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 50px rgba(31,27,24,.10);opacity:1;transform:none}
+/* Buttons & inputs (glossy gradient style) */
+.pill-btn,.menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid var(--line);background-color:var(--surface);background-image:var(--btn-soft-grad);color:var(--ink);border-radius:999px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;box-shadow:var(--btn-soft-shadow);transition:transform .15s ease,box-shadow .18s ease,border-color .15s ease,color .15s ease,background-image .18s ease}
+.pill-btn:hover:not(:disabled),.menu-toggle:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background-image:var(--btn-soft-grad-hover);box-shadow:var(--btn-soft-shadow-hover);transform:translateY(-1px)}
+.pill-btn:active:not(:disabled),.menu-toggle:active:not(:disabled){transform:translateY(0) scale(.98)}
+.pill-btn.admin-link{border-color:var(--gold);background-color:transparent;background-image:var(--btn-gold-grad);box-shadow:var(--btn-gold-shadow)}
+.pill-btn.admin-link:hover:not(:disabled){border-color:var(--gold);color:var(--accent);background-image:var(--btn-gold-grad-hover);box-shadow:var(--btn-gold-shadow-hover)}
+.menu-toggle{display:none}
+
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:0;border-radius:16px;background-color:var(--accent);background-image:var(--btn-grad);color:var(--accent-ink);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;text-shadow:var(--btn-text-shadow);box-shadow:var(--btn-shadow);transition:transform .15s ease,box-shadow .18s ease,filter .18s ease}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.32) 50%,transparent 75%);transform:translateX(-120%);transition:transform .55s ease}
+.btn:hover:not(:disabled){background-image:var(--btn-grad-hover);box-shadow:var(--btn-shadow-hover);transform:translateY(-1px)}
+.btn:hover:not(:disabled)::after{transform:translateX(120%)}
+.btn:active:not(:disabled){transform:translateY(0) scale(.98);box-shadow:var(--btn-shadow)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 13px;border:1px solid var(--line);background-color:var(--surface);background-image:var(--btn-soft-grad);color:var(--ink);border-radius:999px;font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;box-shadow:var(--btn-soft-shadow);transition:transform .15s ease,box-shadow .18s ease,border-color .15s ease,color .15s ease,background-image .18s ease}
+.chip:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background-image:var(--btn-soft-grad-hover);box-shadow:var(--btn-soft-shadow-hover);transform:translateY(-1px)}
+.chip:active:not(:disabled){transform:translateY(0) scale(.97)}
+.chip:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.chip[aria-pressed="true"]{background-color:var(--accent);background-image:var(--btn-grad);color:var(--accent-ink);border-color:transparent;font-weight:600;text-shadow:var(--btn-text-shadow);box-shadow:var(--btn-shadow)}
+.chip[aria-pressed="true"]:hover:not(:disabled){color:var(--accent-ink);background-image:var(--btn-grad-hover);border-color:transparent;box-shadow:var(--btn-shadow-hover)}
+
+.text-input{min-height:44px;min-width:0;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;font:inherit;font-size:.95rem;box-shadow:inset 0 1px 2px rgba(0,0,0,.05)}
+
+/* Hero & Chatbot */
+.hero-wrap{padding:0 28px}
+.hero{position:relative;isolation:isolate;display:block;min-height:0;margin:32px auto 0;padding:56px;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 50px rgba(31,27,24,.10)}
 .hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,var(--surface) 12%,transparent 100%),url('umy.jpeg') center/cover no-repeat;opacity:.16}
-.hero .grid{position:relative;z-index:1;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:40px;align-items:center}
-.hero h1{font-size:clamp(2.5rem,5vw,3.65rem)}
-.lead{color:var(--muted);font-size:1.05rem;line-height:1.7}
-.meta{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;line-height:1.7}
-.meta b{color:var(--ink)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:40px;align-items:center}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+.hero h1{font-size:clamp(2.5rem,5vw,3.65rem);letter-spacing:-.015em}
+.hero h1 em{color:var(--accent);font-style:italic}
+.lead{color:var(--muted);font-size:1.05rem;max-width:44ch;margin:22px 0 26px;line-height:1.7}
+.hero-shortcuts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+.hero-shortcuts .pill-btn{min-height:44px;padding:10px 18px;border-radius:16px}
+.meta{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.9rem;line-height:1.7;max-width:46ch}
+.meta b{color:var(--ink);font-weight:600}
 
-/* Kartu dan chatbot dengan kontras yang konsisten di mode terang/gelap. */
-.chat{height:500px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 32px rgba(31,27,24,.10)}
-.chat-head{padding:16px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
-.chat-head span{font-size:.72rem}
-.modesw{background:var(--soft);border:1px solid var(--line)}
-.modesw button{min-height:32px;padding:6px 12px;font-size:.75rem}
-.modesw button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.msgs{padding:18px}
-.m{font-size:.92rem;line-height:1.55}
-.m.bot{background:var(--soft);border:1px solid var(--line);box-shadow:none}
-.m.me{box-shadow:none}
-.chip{min-height:34px;padding:6px 13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:none}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
-.chat input{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:none}
-.btn{min-height:44px;padding:10px 18px;border-radius:12px;box-shadow:none}
-.prev{background:var(--soft);border-top:1px solid var(--line)}
+.chat{height:500px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 32px rgba(31,27,24,.10);overflow:hidden;display:flex;flex-direction:column}
+.chat-head{padding:16px 18px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;font-family:var(--font-h);font-size:1.1rem}
+.chat-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+.chat-title b{font-family:var(--font-h);font-weight:500;font-size:1.1rem;line-height:1.2}
+.chat-title span{font-family:var(--font-b);color:var(--muted);font-size:.72rem;text-align:left}
+.modesw{display:flex;gap:3px;padding:3px;border-radius:999px;background:var(--soft);border:1px solid var(--line);box-shadow:inset 0 1px 3px rgba(0,0,0,.08);flex:0 0 auto}
+.modesw button{border:0;background:transparent;color:var(--muted);border-radius:999px;min-height:32px;padding:6px 12px;font:inherit;font-family:var(--font-b);font-size:.75rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:color .15s,background-image .18s,box-shadow .18s,transform .15s}
+.modesw button:hover{color:var(--accent)}
+.modesw button[aria-pressed="true"]{background-color:var(--accent);background-image:var(--btn-grad);color:var(--accent-ink);font-weight:600;text-shadow:var(--btn-text-shadow);box-shadow:0 3px 10px rgba(122,31,43,.24),inset 0 1px 0 rgba(255,255,255,.45)}
+.msgs{flex:1;min-height:0;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.m{flex-shrink:0;max-width:86%;padding:10px 14px;border-radius:20px;font-size:.92rem;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+.m.bot{background:var(--soft);border:1px solid var(--line);box-shadow:none;border-bottom-left-radius:6px;align-self:flex-start}
+.m.me{background-color:var(--accent);background-image:var(--bubble-me-grad);color:var(--accent-ink);box-shadow:var(--bubble-me-shadow);border-bottom-right-radius:6px;align-self:flex-end}
+.m.warn{background:var(--st-proses-bg);color:var(--st-proses-ink);border-color:transparent}
+.m.img-msg{padding:6px}
+.m.img-msg img{max-width:200px;max-height:200px;border-radius:12px;display:block;object-fit:cover}
+.ticket-card{flex-shrink:0;align-self:flex-start;width:92%;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:14px;font-size:.86rem}
+.ticket-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.ticket-code{font-family:var(--font-h);font-size:1.2rem;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.ticket-dl{display:grid;grid-template-columns:86px 1fr;gap:4px 8px;margin:0 0 12px}
+.ticket-dl dt{color:var(--muted)}
+.ticket-dl dd{margin:0;word-break:break-word}
+.ticket-card-actions{display:flex;flex-wrap:wrap;gap:6px}
+.ticket-note{margin:8px 0 0;color:var(--muted);font-size:.76rem}
+.chips-wrap{flex-shrink:0;padding:0 18px 12px}
+.chips-label{display:block;color:var(--muted);font-size:.75rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips.stack{flex-direction:column;align-items:flex-start}
+.chips .chip{text-align:left}
+.prev{flex-shrink:0;display:flex;align-items:center;gap:10px;padding:8px 18px;border-top:1px solid var(--line);background:var(--soft);font-size:.85rem;color:var(--muted)}
+.prev img{height:40px;width:40px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.prev span{flex:1;line-height:1.35}
+.chat form{flex-shrink:0;display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:center}
+.chat form .text-input{flex:1}
 
-/* Section menggunakan spacing normal, bukan slide penuh yang menyembunyikan isi. */
-.sec{display:block;min-height:0;padding:80px 0;border-top:1px solid var(--line)}
-.sec .grid{grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
-.sec h2{font-size:clamp(1.65rem,3vw,2.1rem)}
-.sec .intro{font-size:.95rem}
-.sec .grid>*,.col,.cols>.col,.wk,.weeks>.wk,.tools div,.tools>div,.person,.slide-el,footer{opacity:1;transform:none}
-.cols{gap:24px}
-.col{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(31,27,24,.06)}
-.col h3{font-size:1.25rem}
-.col p,.plain li{color:var(--muted)}
-.plain li{border-bottom:1px solid var(--line)}
-.weeks{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.wk{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(31,27,24,.06)}
-.wk p{color:var(--muted)}
-.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
-.tools div{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:none}
-.tools span{color:var(--muted)}
-.person{grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) auto;gap:16px;padding:14px 18px;margin-bottom:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:none}
-.person .role{color:var(--accent)}
-.person .nim{color:var(--muted)}
+/* Sections */
+.sec{display:block;min-height:0;padding:72px 0;border-top:1px solid var(--line)}
+.sec:first-of-type{border-top:0;padding-top:56px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.65rem,3vw,2.1rem)}
+.sec-head p{margin:8px 0 0;color:var(--muted);font-size:.95rem;max-width:60ch}
+.no{display:block;color:var(--gold);font-family:var(--font-h);font-style:italic;font-size:1.05rem;margin-bottom:6px}
 
-/* Dashboard tetap bisa digeser horizontal pada layar kecil. */
-.tblwrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(31,27,24,.06);-webkit-overflow-scrolling:touch}
-.tbl{min-width:760px}
-.tbl th{background:var(--soft);color:var(--muted)}
-.tbl th,.tbl td{border-bottom:1px solid var(--line)}
-.empty{color:var(--muted)}
-footer{display:block;min-height:0;padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);opacity:1;transform:none}
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step-card{padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(31,27,24,.06)}
+.step-card h3{font-size:1.25rem;margin-bottom:8px}
+.step-card p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* Panel (Track & Public list) */
+.panel{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(31,27,24,.06)}
+.track-form{display:flex;gap:10px;flex-wrap:wrap}
+.track-form .text-input{flex:1;min-width:220px;border-radius:16px;text-transform:uppercase;letter-spacing:.03em;font-weight:600}
+.my-tickets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font-size:.84rem;color:var(--muted)}
+.my-tickets .clear-btn{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer;padding:4px 6px}
+.my-tickets .clear-btn:hover{color:var(--accent)}
+.track-result{margin-top:18px}
+.track-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.track-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.track-top h3{font-size:1.45rem;font-weight:700;color:var(--accent)}
+.track-top .meta-time{color:var(--muted);font-size:.84rem;margin-top:3px}
+.stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.step-dot{padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);text-align:center;font-size:.86rem;color:var(--muted);font-weight:600}
+.step-dot.done{background:var(--st-selesai-bg);color:var(--st-selesai-ink);border-color:transparent}
+.step-dot.active{background-color:var(--accent);background-image:var(--btn-grad);color:var(--accent-ink);border-color:transparent;text-shadow:var(--btn-text-shadow);box-shadow:var(--btn-shadow)}
+.track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;font-size:.94rem}
+.track-item small{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
+.track-item span{display:block;margin-top:2px;word-break:break-word}
+.track-item.full{grid-column:1/-1}
+.track-msg{margin:0;padding:12px 14px;border-radius:12px;background:var(--soft);color:var(--muted);font-size:.92rem}
+.track-msg.err{background:#FDECEA;color:var(--high)}
+:root[data-theme="dark"] .track-msg.err{background:#3A1D1B}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .track-msg.err{background:#3A1D1B}}
+
+/* Status badge */
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:.75rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.badge.Baru{background:var(--st-baru-bg);color:var(--st-baru-ink)}
+.badge.Diproses{background:var(--st-proses-bg);color:var(--st-proses-ink)}
+.badge.Selesai{background:var(--st-selesai-bg);color:var(--st-selesai-ink)}
+.badge.foto{background:var(--soft);color:var(--muted);border:1px solid var(--line);font-weight:500}
+
+/* Public list */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:14px 18px;box-shadow:0 8px 24px rgba(31,27,24,.06)}
+.kpi small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.kpi b{font-family:var(--font-h);font-weight:500;font-size:1.85rem;line-height:1.2}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar .text-input{flex:1;min-width:220px;min-height:40px;padding:8px 13px;border-radius:12px;font-size:.9rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.count-line{margin:0 0 14px;color:var(--muted);font-size:.86rem}
+.report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.report-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.report-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.report-title{font-weight:600;font-size:.95rem;line-height:1.35;word-break:break-word}
+.report-desc{margin:0;color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.report-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:2px}
+.report-meta-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.code-link{border:1px solid var(--line);background-color:var(--surface);background-image:var(--btn-soft-grad);color:var(--ink);border-radius:10px;padding:4px 10px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;box-shadow:var(--btn-soft-shadow);transition:transform .15s ease,box-shadow .18s ease,border-color .15s ease,color .15s ease,background-image .18s ease}
+.code-link:hover{border-color:var(--accent);color:var(--accent);background-image:var(--btn-gold-grad);box-shadow:var(--btn-soft-shadow-hover);transform:translateY(-1px)}
+.code-link:active{transform:translateY(0) scale(.97)}
+.more-wrap{margin-top:18px;display:flex;justify-content:center}
+.empty-box{grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);background:var(--bg);border:1px dashed var(--line);border-radius:14px;font-size:.92rem}
+
+/* Info / Privacy */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.info-card{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(31,27,24,.06)}
+.info-card h3{font-size:1.25rem;margin-bottom:10px}
+.info-card p{margin:0;color:var(--muted);font-size:.95rem}
+.cat-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cat-pill{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.86rem;font-weight:500}
+.info-list{list-style:none;margin:0;padding:0;color:var(--muted);font-size:.95rem}
+.info-list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.info-list li:last-child{border-bottom:0;padding-bottom:0}
+
+/* Footer */
+footer{display:block;min-height:0;padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+.foot-brand{display:flex;gap:14px;align-items:center}
+.foot-brand img{height:40px;width:auto;display:block;object-fit:contain;background:#fff;border-radius:8px;padding:5px}
+.sun{display:none;color:var(--gold);line-height:0}
+.foot-brand b{font-family:var(--font-h);font-weight:600;font-size:1.1rem;color:var(--ink);display:block;line-height:1.2}
+.foot-links{display:flex;gap:10px;flex-wrap:wrap}
+.foot-note{margin:0;color:var(--muted);font-size:.86rem}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.86rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.on{opacity:1}
 
 @media(max-width:1000px){
   .hero{padding:40px}
-  .hero .grid{grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:28px}
-  .sec .grid{grid-template-columns:190px minmax(0,1fr);gap:28px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:28px}
+  .menu-toggle{display:inline-flex}
+  nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:10;flex-direction:column;align-items:stretch;gap:4px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 36px rgba(31,27,24,.16)}
+  nav.open{display:flex}
+  nav a{padding:10px 12px;border-radius:8px}
+  nav a:hover{background:var(--soft)}
 }
 @media(max-width:900px){
-  .menu-toggle{display:inline-flex}
-  nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:10;flex-direction:column;align-items:stretch;gap:4px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 36px rgba(31,27,24,.16)}
-  nav.open{display:flex}
-  nav a{padding:10px 12px;border-radius:8px}
-  nav a:hover{background:var(--soft)}
   .hero{max-width:760px;padding:40px}
-  .hero .grid{grid-template-columns:1fr;gap:32px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
   .sec{padding:56px 0}
-  .sec .grid{grid-template-columns:1fr;gap:24px}
-  .weeks{grid-template-columns:1fr}
-}
-@media(max-width:1000px) and (min-width:901px){
-  .menu-toggle{display:inline-flex}
-  nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:10;flex-direction:column;align-items:stretch;gap:4px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 36px rgba(31,27,24,.16)}
-  nav.open{display:flex}
-  nav a{padding:10px 12px;border-radius:8px}
-  nav a:hover{background:var(--soft)}
+  .steps,.info-grid,.report-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-  .wrap{padding:0 16px}
+  .wrap,.hero-wrap{padding:0 16px}
   header.top .wrap{min-height:64px;gap:8px}
   .brand{gap:8px;min-width:0}
   .logo img{height:34px}
   .brand b{font-size:.95rem}
   .brand small{display:none}
-  .theme,.menu-toggle{min-height:36px;padding:7px 10px;font-size:.72rem}
+  .pill-btn,.menu-toggle{min-height:36px;padding:7px 10px;font-size:.72rem}
   .hero{margin:16px auto 0;padding:28px 20px;border-radius:20px}
   .hero h1{font-size:clamp(2rem,10vw,2.8rem)}
   .lead{font-size:.95rem;line-height:1.65}
@@ -457,17 +328,146 @@ footer{display:block;min-height:0;padding:36px 0 48px;border-top:1px solid var(-
   .chat-head{flex-direction:column;align-items:flex-start;padding:12px 14px}
   .modesw{align-self:flex-start}
   .chat form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:10px}
+  .chat form .text-input{padding:10px;font-size:.85rem;min-height:40px}
   .chat form .btn{grid-column:1/-1;width:100%}
-  .chat input{padding:10px;font-size:.85rem}
-  .chips{padding:0 12px 10px}
+  .chips-wrap{padding:0 12px 10px}
   .sec{padding:44px 0}
-  .cols{grid-template-columns:1fr;gap:16px}
-  .col{padding:18px}
-  .tools{grid-template-columns:1fr}
-  .person{grid-template-columns:1fr;gap:2px;padding:12px 14px}
-  .tbl{min-width:720px}
+  .panel,.info-card,.step-card{padding:18px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .track-grid{grid-template-columns:1fr}
   footer{padding:28px 0 40px}
 }
+@media(prefers-reduced-motion:reduce){
+  .btn,.btn::after,.pill-btn,.menu-toggle,.chip,.code-link,.modesw button{transition:none!important}
+  .btn::after{display:none}
+}
+
+/* === Penyederhanaan spacing & hierarki === */
+.eyebrow{
+  font-size:.88rem;
+  letter-spacing:.01em;
+  text-transform:none;
+  color:var(--muted);
+  font-weight:500;
+  margin-bottom:14px;
+  display:block;
+}
+.eyebrow::before{content:none}
+
+.sec{padding:84px 0}
+.sec:first-of-type{padding-top:64px}
+.sec-head{margin-bottom:32px}
+.sec-head p{margin:10px 0 0;max-width:56ch;line-height:1.65}
+
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  margin-bottom:24px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(31,27,24,.04);
+}
+.kpi{
+  background:transparent;
+  border:0;
+  border-right:1px solid var(--line);
+  border-radius:0;
+  padding:20px 24px;
+  box-shadow:none;
+}
+.kpi:last-child{border-right:0}
+.kpi small{margin-bottom:4px;font-size:.72rem;letter-spacing:.08em}
+.kpi b{font-size:1.75rem;font-variant-numeric:tabular-nums}
+
+.panel{padding:32px;border-radius:20px;box-shadow:0 8px 24px rgba(31,27,24,.05)}
+.toolbar{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-bottom:0}
+.toolbar-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toolbar .text-input{width:100%;min-width:0;min-height:44px;padding:10px 16px;border-radius:14px;font-size:.94rem}
+.refresh-btn{min-height:36px;padding:6px 14px;font-size:.8rem}
+.count-line{margin:22px 0 18px;padding-top:20px;border-top:1px solid var(--line);font-size:.88rem}
+.report-grid{gap:18px}
+.report-card{padding:20px 22px;gap:10px}
+.empty-box{padding:40px 24px;font-size:.94rem;line-height:1.65}
+
+.info-grid{gap:32px;align-items:stretch}
+.info-card{padding:32px;border-radius:20px;box-shadow:0 6px 20px rgba(31,27,24,.04);display:flex;flex-direction:column}
+.info-card h3{font-size:1.3rem;margin-bottom:12px}
+.info-card p{line-height:1.65}
+.cat-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin-top:22px}
+.cat-pill{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:4px 0;
+  font-size:.93rem;
+  font-weight:500;
+  color:var(--ink);
+}
+.cat-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+.info-list{
+  list-style:disc;
+  margin:4px 0 0;
+  padding-left:20px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  line-height:1.65;
+}
+.info-list li{padding:0;border-bottom:0}
+
+@media(max-width:600px){
+  .sec{padding:52px 0}
+  .panel,.info-card{padding:20px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi{padding:16px 18px;border-right:0}
+  .kpi:nth-child(odd){border-right:1px solid var(--line)}
+  .kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .refresh-btn{align-self:flex-start}
+}
+@media(min-width:601px){
+  .hero h1{font-size:clamp(2.5rem,5vw,3.65rem)}
+}
+.hero .lead{margin-top:28px;margin-bottom:28px;line-height:1.75}.track-form .text-input::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
+.cat-pill:last-child{grid-column:1/-1}
+
+/* Kembalikan bubble saran & kontrol di dalam chatbot ke gaya datar */
+.chat .chip{
+  background:var(--surface);
+  background-image:none;
+  box-shadow:none;
+  border:1px solid var(--line);
+  font-weight:400;
+  transition:border-color .15s ease,color .15s ease,background-color .15s ease;
+}
+.chat .chip:hover:not(:disabled){
+  background:var(--soft);
+  background-image:none;
+  box-shadow:none;
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:none;
+}
+.chat .chip:active:not(:disabled){
+  transform:scale(.98);
+}
+
+/* Kecilkan font placeholder input chatbot agar tampil utuh */
+.chat form .text-input{padding-inline:10px}
+.chat form .text-input::placeholder{font-size:.75rem;font-weight:400}
+.chat form .text-input::placeholder{color:var(--muted);opacity:.85}
+:root[data-theme="dark"] .hero::before{opacity:.10}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .hero::before{opacity:.10}
+}
+.hero .lead{margin-top:32px;margin-bottom:30px;line-height:1.78}
+.hero .eyebrow{margin-bottom:16px}
+.hero .lead{margin-top:34px;margin-bottom:32px;line-height:1.78}
 </style>
 </head>
 <body>
@@ -475,199 +475,213 @@ footer{display:block;min-height:0;padding:36px 0 48px;border-top:1px solid var(-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#atas">
-      <span class="logo"><img src="logo-fix-512.png" alt="Logo Universitas Muhammadiyah Yogyakarta" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sun"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><circle cx="50" cy="50" r="19" fill="currentColor"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="50" y1="24" x2="50" y2="6" transform="rotate(0 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(30 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(60 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(90 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(120 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(150 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(180 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(210 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(240 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(270 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(300 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(330 50 50)"/></g></svg></span></span>
+      <span class="logo">
+        <img class="logo-light" src="logo-fix-512.png" alt="Logo LaporFasilitas">
+        <img class="logo-dark" src="logo-fix-dark.png" alt="Logo LaporFasilitas">
+      </span>
       <span><b>LaporFasilitas</b><small>Universitas Muhammadiyah Yogyakarta</small></span>
     </a>
     <nav id="mainNav" aria-label="Navigasi utama">
-      <a href="#dashboard">Dashboard</a>
-      <a href="#latar">Latar belakang</a>
-      <a href="#lingkup">Ruang lingkup</a>
-      <a href="#ai">AI</a>
-      <a href="#metode">Metode</a>
-      <a href="#rencana">Rencana kerja</a>
-      <a href="#tim">Tim</a>
+      <a href="#atas">Lapor</a>
+      <a href="#lacak">Lacak Tiket</a>
+      <a href="#laporan">Daftar Laporan</a>
     </nav>
-    <button class="theme" id="theme" type="button" aria-label="Ganti mode terang atau gelap">Mode gelap</button>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Buka navigasi">Menu</button>
+    <div class="head-actions">
+      <button class="pill-btn" id="theme" type="button" aria-label="Ganti mode terang atau gelap">Mode gelap</button>
+      <a class="pill-btn admin-link" href="admin.html">Admin</a>
+      <button class="pill-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Buka navigasi">Menu</button>
+    </div>
   </div>
 </header>
 
 <main id="atas">
-<div class="wrap hero">
-  <div class="grid">
-    <div>
-      <div class="eyebrow">Perencanaan Proyek Teknologi Informasi</div>
-<h1>Laporkan kerusakan fasilitas kampus dengan <em>lebih mudah</em>.</h1>
-       <p class="lead">LaporFasilitas adalah layanan pengaduan berbasis AI chatbot yang membantu mahasiswa menyampaikan laporan menggunakan bahasa sehari-hari. AI akan mengenali kategori fasilitas, lokasi, serta tingkat urgensi, kemudian meneruskan laporan ke dashboard pengelola lengkap dengan kode tiket.</p>
-       <div class="meta">
-         <b>Proyek Teknologi Informasi</b><br>
-         Universitas Muhammadiyah Yogyakarta<br>
-         Mata Kuliah Manajemen Proyek<br>
-         Dosen Pengampu: Muhammad Abdul Haqi<br>
-         Kelompok 7 · Teknologi Informasi 2026
-       </div>
-    </div>
+  <div class="wrap hero-wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"> </div>
+          <h1>Laporkan kerusakan fasilitas kampus dengan <span class="nowrap"><em>lebih mudah</em>.</span></h1>
+          <p class="lead">Sampaikan kendala AC, proyektor, Wi-Fi, listrik, atau toilet lewat obrolan biasa. AI akan mengenali kategori fasilitas, lokasi, serta estimasi urgensi, lalu menerbitkan kode tiket untuk memantau tindak lanjut pengelola.</p>
+          <div class="hero-shortcuts">
+            <a class="btn" href="#lacak">Lacak Tiket</a>
+            <a class="pill-btn" href="#laporan">Lihat Progres Kampus</a>
+          </div>
+          <div class="meta">Tanpa login kampus. Cukup simpan kode tiket <b>LF-XXXX</b> yang diberikan chatbot untuk mengecek status perbaikan.</div>
+        </div>
 
-    <div class="chat" aria-label="Demo chatbot LaporFasilitas">
-      <div class="chat-head">
-        <div class="chat-title">Chatbot LaporFasilitas <span id="mode">chatbot AI</span></div>
-        <div class="modesw" role="group" aria-label="Pilih gaya jawaban">
-          <button type="button" data-mode="detail" aria-pressed="true" title="Jawaban lengkap dan detail">Detail</button>
-          <button type="button" data-mode="ringkas" aria-pressed="false" title="Jawaban singkat, padat, seperti manusia">Singkat</button>
+        <div class="chat" aria-label="Chatbot LaporFasilitas">
+          <div class="chat-head">
+            <div class="chat-title">
+              <b>Chatbot LaporFasilitas</b>
+              <span id="mode">mode detail · chatbot AI</span>
+            </div>
+            <div class="modesw" role="group" aria-label="Pilih gaya jawaban">
+              <button type="button" data-mode="detail" aria-pressed="true" title="Jawaban lengkap dan detail">Detail</button>
+              <button type="button" data-mode="ringkas" aria-pressed="false" title="Jawaban singkat, padat, seperti manusia">Singkat</button>
+            </div>
+          </div>
+          <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
+          <div class="chips-wrap" id="chipsWrap" hidden>
+            <span class="chips-label" id="chipsLabel"></span>
+            <div class="chips" id="chips"></div>
+          </div>
+          <div class="prev" id="prev" hidden>
+            <img id="prevImg" alt="Pratinjau foto">
+            <span id="prevText">Foto siap dilampirkan (diperiksa otomatis sebelum disimpan).</span>
+            <button type="button" class="chip" id="prevX">Hapus</button>
+          </div>
+          <form id="form">
+            <button type="button" class="chip" id="attach" title="Lampirkan foto bukti fasilitas (opsional)">+ Foto</button>
+            <input id="foto" type="file" accept="image/*" hidden>
+            <input class="text-input" id="inp" type="text" placeholder="Contoh: AC di ruang 301 mati total" autocomplete="off" aria-label="Tulis laporan">
+            <button class="btn" id="sendBtn" type="submit">Kirim</button>
+          </form>
         </div>
       </div>
-      <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
-      <div class="chips" id="chips"></div>
-      <div class="prev" id="prev" hidden><img id="prevImg" alt="Pratinjau foto"><span>Foto akan dilampirkan ke laporan</span><button type="button" class="chip" id="prevX">Hapus</button></div>
-      <form id="form">
-        <button type="button" class="chip" id="attach" title="Lampirkan foto bukti (opsional)">+ Foto</button>
-        <input id="foto" type="file" accept="image/*" hidden>
-        <input id="inp" type="text" placeholder="Contoh: AC di ruang 301 mati total" autocomplete="off" aria-label="Tulis laporan">
-        <button class="btn" type="submit">Kirim</button>
-      </form>
-    </div>
+    </section>
   </div>
-</div>
 
-<section class="sec" id="dashboard">
-  <div class="wrap grid">
-    <div><span class="no">01</span><h2>Dashboard pengelola</h2><p class="intro">Laporan dari chatbot langsung muncul di sini. Klik status untuk mengubahnya.</p><p class="intro" id="dbnote"></p></div>
-    <div>
-      <div class="filters" id="filters" role="group" aria-label="Filter status"></div>
-      <div class="tblwrap"><table class="tbl">
-        <thead><tr><th>Tiket</th><th>Kategori</th><th>Lokasi</th><th>Deskripsi</th><th>Foto</th><th>Urgensi</th><th>Status</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="latar">
-  <div class="wrap grid">
-    <div><span class="no">02</span><h2>Latar belakang dan tujuan</h2><p class="intro">Tahap inisiasi proyek.</p></div>
-    <div class="cols">
-      <div class="col">
-        <h3>Latar belakang</h3>
-        <ul class="plain">
-          <li>Pelaporan kerusakan fasilitas kampus (AC, proyektor, Wi-Fi, dan lainnya) masih manual, jalurnya tidak jelas, dan informasi lokasinya sering tidak lengkap.</li>
-          <li>Solusinya: aplikasi web berbasis AI web chatbot, sehingga mahasiswa cukup melapor lewat percakapan bahasa sehari-hari.</li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>Tujuan proyek</h3>
-        <ul class="plain">
-          <li>Mempermudah pelaporan fasilitas kampus melalui percakapan dengan AI.</li>
-          <li>Menentukan tingkat urgensi laporan secara otomatis: Rendah, Sedang, atau Tinggi.</li>
-          <li>Menyimpan laporan ke basis data terpusat lengkap dengan kode tiket agar bisa dipantau pengelola.</li>
-        </ul>
+  <section class="sec" aria-label="Alur pelaporan">
+    <div class="wrap">
+      <div class="steps">
+        <div class="step-card">
+          <span class="no">01</span>
+          <h3>Ceritakan kerusakan</h3>
+          <p>Tulis fasilitas yang bermasalah beserta lokasinya dengan bahasa sehari-hari. Bisa lampirkan foto bukti bila perlu.</p>
+        </div>
+        <div class="step-card">
+          <span class="no">02</span>
+          <h3>Klasifikasi &amp; kode tiket</h3>
+          <p>AI mengenali kategori serta estimasi urgensi, lalu sistem menyimpan laporan dan menerbitkan kode tiket unik.</p>
+        </div>
+        <div class="step-card">
+          <span class="no">03</span>
+          <h3>Pantau sampai selesai</h3>
+          <p>Cek progres penanganan dari Baru, Diproses, hingga Selesai kapan saja memakai kode tiket atau daftar laporan publik.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec" id="lingkup">
-  <div class="wrap grid">
-    <div><span class="no">03</span><h2>Ruang lingkup</h2><p class="intro">Batas yang disepakati agar proyek selesai tepat waktu.</p></div>
-    <div class="cols">
-      <div class="col">
-        <h3>Termasuk dalam proyek</h3>
-        <ul class="plain">
-          <li>Percakapan AI chatbot: kategori, lokasi, deskripsi aduan, dan kode tiket.</li>
-          <li>Penentuan tingkat urgensi laporan otomatis oleh AI.</li>
-          <li>Dashboard pengelola dengan filter status Baru, Diproses, Selesai.</li>
-          <li>Upload foto bukti kerusakan (opsional) yang tersimpan bersama laporan.</li>
-          <li>Aplikasi web responsif untuk desktop dan HP, dengan mode terang/gelap.</li>
-        </ul>
+  <section class="sec" id="lacak">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Lacak Tiket</h2>
+          <p>Masukkan kode tiket untuk melihat status terbaru laporanmu.</p>
+        </div>
       </div>
-      <div class="col out">
-        <h3>Di luar proyek</h3>
-        <ul class="plain">
-          <li>Login/SSO terintegrasi dengan sistem akademik kampus.</li>
-          <li>Upload video bukti kerusakan (foto bukti sudah didukung).</li>
-          <li>Notifikasi otomatis lewat email atau WhatsApp.</li>
-          <li>Aplikasi mobile native (Android/iOS).</li>
-        </ul>
+      <div class="panel">
+        <form class="track-form" id="trackForm">
+          <input class="text-input" id="trackInput" type="text" placeholder="Contoh: LF-1042" aria-label="Kode tiket" maxlength="10" autocomplete="off">
+          <button class="btn" type="submit">Lacak Status</button>
+        </form>
+        <div class="my-tickets" id="myTicketsWrap" hidden>
+          <span>Tiket kamu sebelumnya:</span>
+          <span id="myTickets" style="display:inline-flex;flex-wrap:wrap;gap:6px"></span>
+          <button class="clear-btn" id="clearHistory" type="button">Hapus riwayat</button>
+        </div>
+        <div class="track-result" id="trackResult" hidden></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec" id="ai">
-  <div class="wrap grid">
-    <div><span class="no">04</span><h2>Jenis AI yang digunakan</h2><p class="intro">Dua jenis tugas AI lewat API.</p></div>
-    <div class="cols">
-      <div class="col"><h3>Text generation / conversational AI</h3><p>Menggerakkan alur obrolan chatbot yang memandu mahasiswa saat melapor.</p></div>
-      <div class="col"><h3>Text classification</h3><p>Membaca teks laporan untuk menentukan kategori fasilitas dan tingkat urgensi, lalu menyimpannya ke database secara otomatis.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="metode">
-  <div class="wrap grid">
-    <div><span class="no">05</span><h2>Metode kerja dan tools kolaborasi</h2></div>
-    <div>
-      <div class="cols">
-        <div class="col"><h3>Design Thinking</h3><p>Dipakai saat inisiasi untuk memahami masalah pelaporan dan merancang alur percakapan chatbot.</p></div>
-        <div class="col"><h3>Agile / Scrum ringan</h3><p>Pengembangan dalam siklus pendek bertahap: Backlog, Sprint, Review, lalu Perbaiki.</p></div>
+  <section class="sec" id="laporan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Daftar Laporan Terkini</h2>
+          <p>Cek laporan yang sudah masuk agar tidak terjadi aduan ganda.</p>
+        </div>
       </div>
-      <div class="tools">
-        <div><b>Canva dan Word</b><span>Proposal, dokumen kebutuhan, dan catatan pengujian.</span></div>
-        <div><b>Trello</b><span>Papan Kanban: backlog, tugas sprint, PIC, dan status pengerjaan.</span></div>
-        <div><b>GitHub</b><span>Repository kode dan integrasi backend.</span></div>
-        <div><b>WhatsApp / Discord</b><span>Koordinasi harian dan rapat tim.</span></div>
+      <div class="kpis">
+        <div class="kpi"><small>Total</small><b id="statTotal">-</b></div>
+        <div class="kpi"><small>Baru</small><b id="statBaru">-</b></div>
+        <div class="kpi"><small>Diproses</small><b id="statProses">-</b></div>
+        <div class="kpi"><small>Selesai</small><b id="statSelesai">-</b></div>
+      </div>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="toolbar-top">
+            <div class="filters" id="pubFilters" role="group" aria-label="Filter status"></div>
+            <button class="pill-btn refresh-btn" id="pubRefresh" type="button">Muat ulang</button>
+          </div>
+          <input class="text-input" id="pubSearch" type="search" placeholder="Cari lokasi, kategori, atau deskripsi..." aria-label="Cari laporan publik">
+        </div>
+        <p class="count-line" id="pubCount">Memuat laporan...</p>
+        <div class="report-grid" id="pubList"></div>
+        <div class="more-wrap">
+          <button class="pill-btn" id="pubMore" type="button" hidden>Tampilkan lebih banyak</button>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec" id="rencana">
-  <div class="wrap grid">
-    <div><span class="no">06</span><h2>Rencana kerja</h2><p class="intro">Minggu 4 sampai 6.</p></div>
-    <div class="weeks">
-      <div class="wk"><small>Minggu 4</small><h3>Validasi dan rancang proses</h3><p>Observasi kebutuhan, penyusunan proposal, perancangan UI/UX di Figma, dan skema flowchart chatbot.</p></div>
-      <div class="wk"><small>Minggu 5</small><h3>Bangun sistem inti</h3><p>Tampilan web responsif, integrasi AI API (chatbot dan klasifikasi), dan database terpusat.</p></div>
-      <div class="wk"><small>Minggu 6</small><h3>Uji coba dan evaluasi</h3><p>QA testing, evaluasi akurasi respons AI, penyelesaian dashboard pengelola, dan penyusunan laporan akhir.</p></div>
+  <section class="sec" aria-label="Panduan kategori dan privasi">
+    <div class="wrap">
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Kategori Fasilitas</h3>
+          <p>Laporan dikelompokkan otomatis dan dapat dikoreksi oleh pengelola:</p>
+          <div class="cat-pills">
+            <span class="cat-pill">AC</span>
+            <span class="cat-pill">Proyektor</span>
+            <span class="cat-pill">Wi-Fi</span>
+            <span class="cat-pill">Listrik</span>
+            <span class="cat-pill">Air &amp; toilet</span>
+            <span class="cat-pill">Furnitur</span>
+            <span class="cat-pill">Lainnya</span>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>Privasi &amp; Keamanan Foto</h3>
+          <ul class="info-list">
+            <li>Hindari mencantumkan nama lengkap, NIM, nomor HP, atau dokumen pribadi (KTM/KTP) pada teks maupun foto.</li>
+            <li>Foto diperiksa otomatis oleh AI untuk menyaring gambar tidak relevan atau wajah yang terlihat jelas.</li>
+            <li>Foto bukti disimpan secara privat dan tidak ditampilkan di daftar publik.</li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="sec" id="tim">
-  <div class="wrap grid">
-    <div><span class="no">07</span><h2>Anggota tim</h2><p class="intro">Kelompok 7, Teknologi Informasi 2026.</p></div>
-    <div>
-      <div class="person"><b>Muhamad Rafli Pratama</b><span class="role">Project Manager</span><span class="nim">20240140003</span></div>
-      <div class="person"><b>Anandya Arlys</b><span class="role">AI &amp; Backend Engineer</span><span class="nim">20240140002</span></div>
-      <div class="person"><b>Rossa Kayla Isma Aziz</b><span class="role">Frontend Developer</span><span class="nim">20240140215</span></div>
-      <div class="person"><b>Faiq Rizky Maulana</b><span class="role">UI/UX Designer</span><span class="nim">20240140043</span></div>
-      <div class="person"><b>Danisha Novira Rausyanfikri</b><span class="role">Quality Assurance (QA)</span><span class="nim">20240140138</span></div>
-      <div class="person"><b>Devara Fadil Putra Antoro</b><span class="role">User Research &amp; Flow Designer</span><span class="nim">20250140026</span></div>
-      <div class="person"><b>Faisal Surya Atmaja</b><span class="role">System Analyst &amp; Documentation</span><span class="nim">20250140004</span></div>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="row"><span class="sun"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><circle cx="50" cy="50" r="19" fill="currentColor"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="50" y1="24" x2="50" y2="6" transform="rotate(0 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(30 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(60 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(90 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(120 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(150 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(180 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(210 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(240 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(270 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(300 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(330 50 50)"/></g></svg></span><div><b>Universitas Muhammadiyah Yogyakarta</b>Unggul dan Islami</div></div>
-    Proyek mata kuliah Manajemen Proyek, Kelompok 7. Chatbot memakai AI lewat API bila sudah dikonfigurasi di server, dan beralih ke simulasi berbasis kata kunci bila belum tersambung.
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <img src="logo-umy.png" alt="Logo Universitas Muhammadiyah Yogyakarta" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="sun"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><circle cx="50" cy="50" r="19" fill="currentColor"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="50" y1="24" x2="50" y2="6" transform="rotate(0 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(30 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(60 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(90 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(120 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(150 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(180 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(210 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(240 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(270 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(300 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(330 50 50)"/></g></svg></span>
+        <div><b>Universitas Muhammadiyah Yogyakarta</b>Unggul dan Islami</div>
+      </div>
+      <div class="foot-links">
+        <a class="pill-btn" href="admin.html">Panel Pengelola</a>
+        <a class="pill-btn" href="tentang.html">Tentang Proyek</a>
+      </div>
+    </div>
+    <p class="foot-note">Proyek mata kuliah Manajemen Proyek, Kelompok 7 · Teknologi Informasi UMY 2026. Jika layanan AI sedang sibuk, sistem otomatis beralih sementara ke analisis kata kunci.</p>
   </div>
 </footer>
 
-<div class="lb" id="lb" hidden><img id="lbImg" alt="Foto bukti kerusakan"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ---------- Tema ---------- */
+var $=function(id){return document.getElementById(id);};
+var STATUS=['Baru','Diproses','Selesai'];
+
+/* ---------- Tema (sinkron lintas halaman) ---------- */
 (function(){
-  var root=document.documentElement, btn=document.getElementById('theme');
+  var root=document.documentElement, btn=$('theme');
   function isDark(){
     var t=root.getAttribute('data-theme');
     if(t) return t==='dark';
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  function label(){ btn.textContent = isDark() ? 'Mode terang' : 'Mode gelap'; }
+  function label(){ btn.textContent=isDark()?'Mode terang':'Mode gelap'; }
   btn.addEventListener('click',function(){
-    root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+    var next=isDark()?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('lfTheme',next);}catch(e){}
     label();
   });
   label();
@@ -675,8 +689,7 @@ footer{display:block;min-height:0;padding:36px 0 48px;border-top:1px solid var(-
 
 /* ---------- Navigasi mobile ---------- */
 (function(){
-  var toggle=document.getElementById('menuToggle'), nav=document.getElementById('mainNav');
-  if(!toggle||!nav) return;
+  var toggle=$('menuToggle'), nav=$('mainNav');
   function setOpen(open){
     nav.classList.toggle('open',open);
     toggle.setAttribute('aria-expanded',String(open));
@@ -686,342 +699,636 @@ footer{display:block;min-height:0;padding:36px 0 48px;border-top:1px solid var(-
   toggle.addEventListener('click',function(){setOpen(!nav.classList.contains('open'));});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
-  window.addEventListener('resize',function(){if(window.innerWidth>900)setOpen(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>1000)setOpen(false);});
 })();
 
-/* ---------- Data & dashboard ---------- */
-var SEED=[
-  {id:'LF-1042',kat:'Wi-Fi',lok:'Perpustakaan lantai 2',desk:'Wi-Fi sering putus saat jam sibuk',urg:'Sedang',st:'Diproses'},
-  {id:'LF-1038',kat:'Proyektor',lok:'Ruang 204',desk:'Proyektor tidak menyala sama sekali',urg:'Sedang',st:'Baru'},
-  {id:'LF-1031',kat:'Listrik',lok:'Lab Komputer 1',desk:'Stop kontak korsleting dan keluar percikan api',urg:'Tinggi',st:'Selesai'}
-];
-var filter='Semua', STATUS=['Baru','Diproses','Selesai'];
+function toast(msg){
+  var t=$('toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(toast.h); toast.h=setTimeout(function(){t.classList.remove('on');},2600);
+}
+function fmtDate(iso){
+  try{ return new Date(iso).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}); }
+  catch(e){ return ''; }
+}
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast('Kode '+text+' disalin');}).catch(function(){toast('Gagal menyalin kode');});
+    return;
+  }
+  var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy');toast('Kode '+text+' disalin');}catch(e){}
+  ta.remove();
+}
 
-function renderFilters(){
-  var box=document.getElementById('filters'); box.innerHTML='';
-  ['Semua'].concat(STATUS).forEach(function(s){
+/* ---------- Riwayat kode tiket di browser ---------- */
+var MY_KEY='lf_my_tickets';
+function getMyTickets(){
+  try{
+    var a=JSON.parse(localStorage.getItem(MY_KEY)||'[]');
+    return Array.isArray(a)?a.filter(function(x){return /^LF-\d{4}$/.test(x);}).slice(0,10):[];
+  }catch(e){return [];}
+}
+function addMyTicket(kode){
+  var list=getMyTickets().filter(function(x){return x!==kode;});
+  list.unshift(kode);
+  try{localStorage.setItem(MY_KEY,JSON.stringify(list.slice(0,10)));}catch(e){}
+  renderMyTickets();
+}
+function renderMyTickets(){
+  var list=getMyTickets(), wrap=$('myTicketsWrap'), box=$('myTickets');
+  box.innerHTML='';
+  if(!list.length){wrap.hidden=true;return;}
+  wrap.hidden=false;
+  list.forEach(function(k){
     var b=document.createElement('button');
-    b.type='button'; b.className='chip'; b.textContent=s;
-    b.setAttribute('aria-pressed', String(filter===s));
-    b.onclick=function(){filter=s;renderFilters();renderRows();};
+    b.type='button'; b.className='chip'; b.textContent=k;
+    b.onclick=function(){trackTicket(k,true);};
     box.appendChild(b);
   });
 }
-function cell(tr,text,cls){var td=document.createElement('td');td.textContent=text;if(cls)td.className=cls;tr.appendChild(td);return td;}
-var tickets=[], dbOn=false, adminPw='';
-function fromRow(r){return {id:r.kode_tiket,kat:r.kategori,lok:r.lokasi,desk:r.deskripsi,urg:r.urgensi,st:r.status,foto:r.foto_url||null};}
-function setNote(t){document.getElementById('dbnote').textContent=t;}
-function afterAdd(){filter='Semua';renderFilters();renderRows();}
-function localTicket(d){
-  var id;
-  do{ id='LF-'+(1000+Math.floor(Math.random()*9000)); }while(tickets.some(function(t){return t.id===id;}));
-  tickets.unshift({id:id,kat:d.kat,lok:d.lok,desk:d.desk,urg:d.urg,st:'Baru',foto:d.foto||null});
-  afterAdd();
-  return id;
+$('clearHistory').onclick=function(){
+  try{localStorage.removeItem(MY_KEY);}catch(e){}
+  renderMyTickets();
+};
+
+/* ---------- Lacak Tiket ---------- */
+function renderTrackResult(row){
+  var box=$('trackResult'); box.innerHTML=''; box.hidden=false;
+  var card=document.createElement('div'); card.className='track-card';
+
+  var top=document.createElement('div'); top.className='track-top';
+  var left=document.createElement('div');
+  var h=document.createElement('h3'); h.textContent=row.kode_tiket;
+  var tm=document.createElement('div'); tm.className='meta-time'; tm.textContent='Dilaporkan: '+fmtDate(row.dibuat_pada);
+  left.appendChild(h); left.appendChild(tm);
+  var badge=document.createElement('span'); badge.className='badge '+row.status; badge.textContent=row.status;
+  top.appendChild(left); top.appendChild(badge);
+  card.appendChild(top);
+
+  var idx=STATUS.indexOf(row.status);
+  var stepper=document.createElement('div'); stepper.className='stepper';
+  STATUS.forEach(function(s,i){
+    var el=document.createElement('div');
+    el.className='step-dot'+(i<idx?' done':(i===idx?' active':''));
+    el.textContent=(i+1)+'. '+s;
+    stepper.appendChild(el);
+  });
+  card.appendChild(stepper);
+
+  var grid=document.createElement('div'); grid.className='track-grid';
+  function item(label,val,full){
+    var d=document.createElement('div'); d.className='track-item'+(full?' full':'');
+    var sm=document.createElement('small'); sm.textContent=label;
+    var sp=document.createElement('span'); sp.textContent=val;
+    d.appendChild(sm); d.appendChild(sp); grid.appendChild(d);
+  }
+  item('Kategori',row.kategori,false);
+  item('Lokasi',row.lokasi,false);
+  item('Deskripsi',row.deskripsi,true);
+  item('Lampiran foto',row.punya_foto?'Ada (disimpan privat, hanya dapat dilihat pengelola)':'Tidak ada',true);
+  card.appendChild(grid);
+  box.appendChild(card);
 }
-var pendingPhoto=null, photoBubble=null;
-function sayImage(src){
-  var d=document.createElement('div'); d.className='m me';
-  var im=document.createElement('img'); im.src=src; im.alt='Foto bukti';
-  im.style.cssText='max-width:200px;max-height:200px;border-radius:6px;display:block';
-  d.appendChild(im); msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
-  return d;
+function renderTrackMsg(text,isErr){
+  var box=$('trackResult'); box.innerHTML=''; box.hidden=false;
+  var p=document.createElement('p'); p.className='track-msg'+(isErr?' err':''); p.textContent=text;
+  box.appendChild(p);
 }
-function clearPhoto(keep){
-  if(!keep && photoBubble){photoBubble.remove();}
-  photoBubble=null;
-  pendingPhoto=null;
-  document.getElementById('prev').hidden=true;
-  document.getElementById('foto').value='';
-}
-function readPhoto(file,cb){
-  if(!/^image\//.test(file.type)){alert('File harus berupa gambar.');return;}
-  var img=new Image(), url=URL.createObjectURL(file);
-  img.onload=function(){
-    var sc=Math.min(1,1280/Math.max(img.width,img.height));
-    var c=document.createElement('canvas');
-    c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
-    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-    URL.revokeObjectURL(url);
-    cb(c.toDataURL('image/jpeg',0.8));
-  };
-  img.onerror=function(){URL.revokeObjectURL(url);alert('Gambar tidak dapat dibaca. Coba foto dengan format JPG atau PNG.');};
-  img.src=url;
-}
-function uploadPhoto(dataUrl){
-  return fetch('/api/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:dataUrl.split(',')[1],type:'image/jpeg'})})
-    .then(function(r){
-      if(!r.ok) return r.json().catch(function(){return {};}).then(function(j){ throw new Error(j.detail||j.error||('HTTP '+r.status)); });
-      return r.json();
-    })
-    .then(function(j){return j.url;});
-}
-function openLb(src){document.getElementById('lbImg').src=src;document.getElementById('lb').hidden=false;}
-function createTicket(d,cb){
-  d.foto=pendingPhoto; clearPhoto(true);
-  if(!dbOn){
-    cb(localTicket(d));
-    if(d.foto) say('Foto terlampir di laporan (mode demo, hanya tersimpan di browser ini).','bot');
+function trackTicket(raw,scroll){
+  var kode=String(raw||'').trim().toUpperCase();
+  $('trackInput').value=kode;
+  if(scroll) $('lacak').scrollIntoView({behavior:'smooth'});
+  if(!/^LF-\d{4}$/.test(kode)){
+    renderTrackMsg('Format kode tiket belum tepat. Contoh yang benar: LF-1042.',true);
     return;
   }
-  var fotoErr=null;
-  var up=d.foto ? uploadPhoto(d.foto).catch(function(e){fotoErr=String((e&&e.message)||'tidak diketahui').slice(0,300);return null;}) : Promise.resolve(null);
-  up.then(function(url){
-    return fetch('/api/laporan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kategori:d.kat,lokasi:d.lok,deskripsi:d.desk,urgensi:d.urg,foto_url:url})});
-  })
-  .then(function(r){
-    if(!r.ok) return r.json().catch(function(){return {};}).then(function(j){ throw new Error(j.detail||j.error||('HTTP '+r.status)); });
-    return r.json();
-  })
-  .then(function(row){
-    tickets.unshift(fromRow(row));afterAdd();cb(row.kode_tiket);
-    if(d.foto && !fotoErr) say('Foto bukti ikut tersimpan bersama laporan.','bot');
-    if(fotoErr) say('Catatan: foto gagal diunggah, laporan tetap tersimpan tanpa foto.\n\nAlasan: '+fotoErr,'bot');
-  })
-  .catch(function(e){
-    cb(localTicket(d));
-    say('Catatan: laporan BELUM tersimpan ke database, hanya sementara di browser ini.\n\nAlasan: '+String((e&&e.message)||'tidak diketahui').slice(0,300),'bot');
+  renderTrackMsg('Mencari status tiket '+kode+'...',false);
+  fetch('/api/laporan?kode='+encodeURIComponent(kode),{cache:'no-store'})
+    .then(function(r){
+      if(r.status===404) throw new Error('Tiket '+kode+' tidak ditemukan. Periksa kembali kodenya.');
+      if(!r.ok) return r.json().catch(function(){return {};}).then(function(j){throw new Error(j.error||'Gagal memeriksa status tiket.');});
+      return r.json();
+    })
+    .then(function(row){ renderTrackResult(row); })
+    .catch(function(e){ renderTrackMsg(e.message||'Gagal memuat status tiket.',true); });
+}
+$('trackForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  trackTicket($('trackInput').value,false);
+});
+
+/* ---------- Daftar Laporan Publik (Read-only) ---------- */
+var pubData=[], pubFilter='Semua', pubLimit=6;
+
+function renderPubFilters(){
+  var box=$('pubFilters'); box.innerHTML='';
+  ['Semua'].concat(STATUS).forEach(function(s){
+    var b=document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=s;
+    b.setAttribute('aria-pressed',String(pubFilter===s));
+    b.onclick=function(){pubFilter=s;pubLimit=6;renderPubFilters();renderPubList();};
+    box.appendChild(b);
   });
+}
+function renderPubList(){
+  var total=pubData.length;
+  var nBaru=pubData.filter(function(r){return r.status==='Baru';}).length;
+  var nProses=pubData.filter(function(r){return r.status==='Diproses';}).length;
+  var nSelesai=pubData.filter(function(r){return r.status==='Selesai';}).length;
+  $('statTotal').textContent=total>=200?'200+':String(total);
+  $('statBaru').textContent=String(nBaru);
+  $('statProses').textContent=String(nProses);
+  $('statSelesai').textContent=String(nSelesai);
+
+  var q=$('pubSearch').value.trim().toLowerCase();
+  var filtered=pubData.filter(function(r){
+    if(pubFilter!=='Semua'&&r.status!==pubFilter) return false;
+    if(!q) return true;
+    return [r.kode_tiket,r.kategori,r.lokasi,r.deskripsi].join(' ').toLowerCase().indexOf(q)>-1;
+  });
+
+  var shown=filtered.slice(0,pubLimit);
+  var suffix=total>=200?' (dari 200 laporan terbaru)':'';
+  $('pubCount').textContent='Menampilkan '+shown.length+' dari '+filtered.length+' laporan'+suffix+'.';
+
+  var box=$('pubList'); box.innerHTML='';
+  if(!filtered.length){
+    var em=document.createElement('div'); em.className='empty-box';
+    em.textContent=total?'Tidak ada laporan yang cocok dengan pencarian/filter ini.':'Belum ada laporan yang tercatat.';
+    box.appendChild(em);
+    $('pubMore').hidden=true;
+    return;
+  }
+
+  shown.forEach(function(r){
+    var card=document.createElement('article'); card.className='report-card';
+    var top=document.createElement('div'); top.className='report-top';
+    var title=document.createElement('div'); title.className='report-title'; title.textContent=r.kategori+' · '+r.lokasi;
+    var st=document.createElement('span'); st.className='badge '+r.status; st.textContent=r.status;
+    top.appendChild(title); top.appendChild(st);
+    card.appendChild(top);
+
+    var desc=document.createElement('p'); desc.className='report-desc'; desc.textContent=r.deskripsi; desc.title=r.deskripsi;
+    card.appendChild(desc);
+
+    var meta=document.createElement('div'); meta.className='report-meta';
+    var left=document.createElement('div'); left.className='report-meta-left';
+    var code=document.createElement('button'); code.type='button'; code.className='code-link'; code.textContent=r.kode_tiket;
+    code.title='Lacak progres '+r.kode_tiket;
+    code.onclick=function(){trackTicket(r.kode_tiket,true);};
+    left.appendChild(code);
+    if(r.punya_foto){
+      var fb=document.createElement('span'); fb.className='badge foto'; fb.textContent='Ada foto';
+      left.appendChild(fb);
+    }
+    var dt=document.createElement('span'); dt.textContent=fmtDate(r.dibuat_pada);
+    meta.appendChild(left); meta.appendChild(dt);
+    card.appendChild(meta);
+    box.appendChild(card);
+  });
+
+  var moreBtn=$('pubMore');
+  if(filtered.length>pubLimit){
+    moreBtn.hidden=false;
+    moreBtn.textContent='Tampilkan lebih banyak ('+(filtered.length-pubLimit)+' lagi)';
+  }else{
+    moreBtn.hidden=true;
+  }
 }
 function loadTickets(){
-  fetch('/api/laporan')
-    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  $('pubCount').textContent='Memuat laporan...';
+  fetch('/api/laporan',{cache:'no-store'})
+    .then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    })
     .then(function(rows){
       if(!Array.isArray(rows)) throw new Error('format');
-      dbOn=true; tickets=rows.map(fromRow); renderRows();
-      setNote('Data tersimpan di database dan terlihat oleh semua pengelola.');
+      pubData=rows;
+      renderPubList();
     })
     .catch(function(){
-      tickets=SEED.slice(); renderRows();
-      setNote('Mode demo: data hanya tersimpan di browser ini (database belum tersambung).');
+      pubData=[];
+      $('statTotal').textContent='-';
+      $('statBaru').textContent='-';
+      $('statProses').textContent='-';
+      $('statSelesai').textContent='-';
+      $('pubCount').textContent='Daftar laporan belum dapat dimuat saat ini.';
+      var box=$('pubList'); box.innerHTML='';
+      var em=document.createElement('div'); em.className='empty-box';
+      em.textContent='Gagal terhubung ke server database. Coba klik "Muat ulang" beberapa saat lagi.';
+      box.appendChild(em);
+      $('pubMore').hidden=true;
     });
 }
-function changeStatus(t){
-  var next=STATUS[(STATUS.indexOf(t.st)+1)%3];
-  if(!dbOn){t.st=next;renderRows();return;}
-  if(!adminPw){adminPw=prompt('Kata sandi pengelola untuk mengubah status:')||'';}
-  if(!adminPw) return;
-  fetch('/api/laporan',{method:'PATCH',headers:{'Content-Type':'application/json','x-admin-password':adminPw},body:JSON.stringify({kode_tiket:t.id,status:next})})
-    .then(function(r){
-      if(r.status===401||r.status===403){adminPw='';alert('Kata sandi salah atau belum diatur di server.');throw 0;}
-      if(!r.ok) throw new Error(r.status);
-      t.st=next; renderRows();
-    })
-    .catch(function(e){ if(e) alert('Gagal mengubah status.'); });
-}
+$('pubSearch').oninput=function(){pubLimit=6;renderPubList();};
+$('pubRefresh').onclick=loadTickets;
+$('pubMore').onclick=function(){pubLimit+=12;renderPubList();};
 
-function renderRows(){
-  var tb=document.getElementById('rows'); tb.innerHTML='';
-  var list=tickets.filter(function(t){return filter==='Semua'||t.st===filter;});
-  if(!list.length){
-    var tr=document.createElement('tr'),td=document.createElement('td');
-    td.colSpan=7;td.className='empty';td.textContent='Belum ada laporan dengan status ini.';
-    tr.appendChild(td);tb.appendChild(tr);return;
-  }
-  list.forEach(function(t){
-    var tr=document.createElement('tr');
-    cell(tr,t.id);cell(tr,t.kat);cell(tr,t.lok);cell(tr,t.desk);
-    var tf=document.createElement('td');
-    if(t.foto){
-      var im=document.createElement('img');
-      im.src=t.foto; im.alt='Foto bukti '+t.id; im.className='thumb'; im.tabIndex=0;
-      im.onclick=function(){openLb(t.foto);};
-      im.onkeydown=function(e){if(e.key==='Enter')openLb(t.foto);};
-      tf.appendChild(im);
-    }else{ tf.textContent='-'; }
-    tr.appendChild(tf);
-    cell(tr,t.urg,'urg '+t.urg);
-    var td=document.createElement('td');
-    var b=document.createElement('button');
-    b.type='button';b.className='chip';
-    b.textContent=t.st;
-    b.title='Klik untuk mengubah status';
-    b.setAttribute('aria-label','Status '+t.id+': '+t.st+'. Klik untuk mengubah.');
-    b.onclick=function(){changeStatus(t);};
-    td.appendChild(b);tr.appendChild(td);tb.appendChild(tr);
-  });
-}
+/* ---------- Chatbot & Upload Foto ---------- */
+var msgs=$('msgs'), inp=$('inp'), sendBtn=$('sendBtn'), attachBtn=$('attach'), chipsWrap=$('chipsWrap'), chipsLabel=$('chipsLabel'), chips=$('chips');
+var chatMode='detail', chatHistory=[], localDraft=null, pendingDraft=null, pendingPhoto=null, photoBubble=null, busy=false;
 
-/* ---------- Chatbot simulasi ---------- */
+var EXAMPLES=[
+  'AC di ruang 301 mati total',
+  'Proyektor Lab Komputer 2 gambarnya buram',
+  'Wi-Fi di perpustakaan lemot'
+];
+
 var KAT=[
   ['AC',/\b(ac|pendingin|kipas)\b/i],
   ['Proyektor',/proyektor|infocus|lcd/i],
   ['Wi-Fi',/wi-?fi|internet|jaringan|sinyal/i],
-  ['Listrik',/listrik|lampu|stop ?kontak|korsleting|colokan/i],
-  ['Air & toilet',/air|toilet|wc|keran|kamar mandi|wastafel/i],
+  ['Listrik',/listrik|lampu|stop ?kontak|korsleting|konslet|colokan/i],
+  ['Air & toilet',/air|toilet|wc|keran|kamar mandi|wastafel|sabun/i],
   ['Furnitur',/kursi|meja|papan tulis|pintu|jendela/i]
 ];
-var URG_T=/korsleting|percikan|api|asap|bocor|banjir|mati total|berbahaya|tersengat|ambruk|roboh/i;
-var URG_R=/kotor|lecet|kurang|sedikit|goyang|cat |bau/i;
-var LOK=/\b(ruang(?:an)?|lab(?:oratorium)?|gedung|aula|perpustakaan|kelas|lantai|kantin|musala|masjid)\b[\s\w.\-]{0,24}/i;
+var URG_T=/korsleting|konslet|percikan|api|asap|bocor\s+besar|banjir|mati total|tersengat|kesetrum|ambruk|roboh/i;
+var URG_R=/kotor|lecet|sabun|tisu|sedikit|goyang|cat |bau/i;
+var LOK=/\b(ruang(?:an)?|lab(?:oratorium)?|gedung|aula|perpustakaan|kelas|lantai|kantin|musala|masjid|f\d)\b[\s\w.\-]{0,24}/i;
 
-var msgs=document.getElementById('msgs'), inp=document.getElementById('inp'), chips=document.getElementById('chips');
-var draft=null;
-
+function setBusy(flag){
+  busy=flag;
+  inp.disabled=flag;
+  sendBtn.disabled=flag;
+  attachBtn.disabled=flag;
+}
+function setModeLabel(custom){
+  if(custom){$('mode').textContent=custom;return;}
+  $('mode').textContent=chatMode==='ringkas'?'mode ringkas · chatbot AI':'mode detail · chatbot AI';
+}
 function say(text,who){
   var d=document.createElement('div'); d.className='m '+who; d.textContent=text;
   msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
   return d;
 }
-function setChips(list){
+function sayImage(src){
+  var d=document.createElement('div'); d.className='m me img-msg';
+  var im=document.createElement('img'); im.src=src; im.alt='Foto bukti yang akan dikirim';
+  d.appendChild(im); msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+  return d;
+}
+function sayTicketCard(saved,estUrgensi){
+  var card=document.createElement('div'); card.className='ticket-card';
+  var hd=document.createElement('div'); hd.className='ticket-card-head';
+  var code=document.createElement('div'); code.className='ticket-code'; code.textContent=saved.kode_tiket;
+  var badge=document.createElement('span'); badge.className='badge '+saved.status; badge.textContent=saved.status;
+  hd.appendChild(code); hd.appendChild(badge);
+  card.appendChild(hd);
+
+  var dl=document.createElement('dl'); dl.className='ticket-dl';
+  function row(k,v){
+    var dt=document.createElement('dt'); dt.textContent=k;
+    var dd=document.createElement('dd'); dd.textContent=v;
+    dl.appendChild(dt); dl.appendChild(dd);
+  }
+  row('Kategori',saved.kategori);
+  row('Lokasi',saved.lokasi);
+  if(chatMode==='detail'){
+    row('Deskripsi',saved.deskripsi);
+    if(estUrgensi) row('Urgensi*',estUrgensi+' (estimasi awal AI)');
+  }
+  row('Foto',saved.punya_foto?'Terlampir (privat)':'Tidak ada');
+  card.appendChild(dl);
+
+  var act=document.createElement('div'); act.className='ticket-card-actions';
+  var cp=document.createElement('button'); cp.type='button'; cp.className='chip'; cp.textContent='Salin kode';
+  cp.onclick=function(){copyText(saved.kode_tiket);};
+  var trk=document.createElement('button'); trk.type='button'; trk.className='chip'; trk.textContent='Lacak tiket';
+  trk.onclick=function(){trackTicket(saved.kode_tiket,true);};
+  act.appendChild(cp); act.appendChild(trk);
+  card.appendChild(act);
+
+  if(chatMode==='detail'){
+    var nt=document.createElement('p'); nt.className='ticket-note';
+    nt.textContent='*Tingkat urgensi dapat disesuaikan kembali oleh pengelola setelah verifikasi.';
+    card.appendChild(nt);
+  }
+  msgs.appendChild(card); msgs.scrollTop=msgs.scrollHeight;
+}
+function hideChips(){
+  chips.innerHTML=''; chips.classList.remove('stack'); chipsLabel.textContent=''; chipsWrap.hidden=true;
+}
+function showChips(items,label,fillOnly){
   chips.innerHTML='';
-  list.forEach(function(t){
-    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;
-    b.onclick=function(){inp.value=t;handle(t);};
+  if(!items||!items.length){chips.classList.remove('stack');chipsWrap.hidden=true;return;}
+  chips.classList.toggle('stack',!!fillOnly);
+  chipsLabel.textContent=label||'';
+  chipsLabel.hidden=!label;
+  items.forEach(function(item){
+    var text=typeof item==='string'?item:item.label;
+    var onClick=typeof item==='string'
+      ? (fillOnly?function(){inp.value=text;inp.focus();}:function(){handleAction(text);})
+      : item.onClick;
+    var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=text;
+    b.onclick=onClick;
     chips.appendChild(b);
   });
+  chipsWrap.hidden=false;
 }
-function start(){
-  draft=null;
-  if(chatMode==='ringkas') say('Fasilitas apa yang rusak? Sebut lokasinya juga ya.','bot');
-  else say('Halo! Fasilitas apa yang bermasalah? Ceritakan dengan bahasa sehari-hari, lengkap dengan lokasinya kalau bisa.','bot');
-  setChips(['AC di ruang 301 mati total','Proyektor Lab Komputer 2 gambarnya buram','Wi-Fi di perpustakaan lemot']);
+function clearPhoto(keepBubble){
+  if(!keepBubble && photoBubble){photoBubble.remove();}
+  photoBubble=null;
+  pendingPhoto=null;
+  $('prev').hidden=true;
+  $('foto').value='';
 }
-function finish(){
-  var d=draft;
-  draft={done:true};
-  createTicket({kat:d.kat,lok:d.lok,desk:d.desk,urg:d.urg},function(id){
-    if(chatMode==='ringkas') say('Laporan masuk. Kode tiket: '+id+'.','bot');
-    else say('Laporan tercatat.\nKode tiket: '+id+'\nKategori: '+d.kat+'\nLokasi: '+d.lok+'\nUrgensi: '+d.urg+'\n\nPengelola bisa melihatnya di dashboard di bawah.','bot');
-    setChips(['Buat laporan baru']);
+function readPhoto(file,cb){
+  if(!/^image\//.test(file.type)){toast('File harus berupa gambar.');return;}
+  var img=new Image(), objUrl=URL.createObjectURL(file);
+  img.onload=function(){
+    function encode(maxSide,quality){
+      var sc=Math.min(1,maxSide/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*sc));
+      c.height=Math.max(1,Math.round(img.height*sc));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      return c.toDataURL('image/jpeg',quality);
+    }
+    var out=encode(1280,0.8);
+    if(out.split(',')[1].length>2600000) out=encode(1100,0.65);
+    if(out.split(',')[1].length>2600000) out=encode(920,0.58);
+    URL.revokeObjectURL(objUrl);
+    cb(out);
+  };
+  img.onerror=function(){URL.revokeObjectURL(objUrl);toast('Gambar tidak dapat dibaca. Gunakan JPG atau PNG.');};
+  img.src=objUrl;
+}
+function uploadPhoto(dataUrl){
+  return fetch('/api/upload',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({data:dataUrl.split(',')[1],type:'image/jpeg'})
+  }).then(function(r){
+    if(!r.ok){
+      return r.json().catch(function(){return {};}).then(function(j){
+        var err=new Error(j.error||'Foto gagal diunggah.');
+        err.status=r.status;
+        err.code=j.code||'';
+        throw err;
+      });
+    }
+    return r.json();
   });
 }
+
+function start(){
+  chatHistory=[]; localDraft=null; pendingDraft=null;
+  setModeLabel();
+  if(chatMode==='ringkas') say('Fasilitas apa yang rusak? Sebut lokasinya juga ya.','bot');
+  else say('Halo! Fasilitas apa yang bermasalah? Ceritakan dengan bahasa sehari-hari, lengkap dengan lokasinya kalau bisa.','bot');
+  showChips(EXAMPLES,'',true);
+  if(pendingPhoto){
+    photoBubble=sayImage(pendingPhoto);
+    $('prev').hidden=false;
+  }
+}
+function resetConversation(){
+  msgs.innerHTML='';
+  hideChips();
+  start();
+}
+
+function offerPendingActions(canRetryPhoto,canPickNew){
+  var actions=[];
+  if(canRetryPhoto){
+    actions.push({label:'Coba simpan ulang',onClick:function(){commitPendingDraft(false);}});
+  }
+  if(canPickNew){
+    actions.push({label:'Pilih foto lain',onClick:function(){$('foto').click();}});
+  }
+  actions.push({label:'Kirim tanpa foto',onClick:function(){commitPendingDraft(true);}});
+  actions.push({label:'Batalkan laporan',onClick:function(){
+    pendingDraft=null;
+    clearPhoto(false);
+    say('Laporan dibatalkan. Silakan tulis laporan baru bila diperlukan.','bot');
+    showChips([{label:'Buat laporan baru',onClick:resetConversation}],'');
+  }});
+  showChips(actions,'Pilih langkah berikutnya:');
+}
+
+function commitPendingDraft(skipPhoto){
+  if(!pendingDraft || busy) return;
+  hideChips();
+  setBusy(true);
+  var draft=pendingDraft;
+  var needUpload=!skipPhoto && pendingPhoto && !draft._uploadedUrl;
+  var wait=say(needUpload?'Memeriksa foto dan menyimpan laporan...':'Menyimpan laporan...','bot');
+
+  var uploadStep=needUpload
+    ? uploadPhoto(pendingPhoto).then(function(res){
+        draft._uploadedUrl=res.url;
+        return res.url;
+      })
+    : Promise.resolve(skipPhoto?null:(draft._uploadedUrl||null));
+
+  uploadStep.then(function(fotoUrl){
+    return fetch('/api/laporan',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        kategori:draft.kategori,
+        lokasi:draft.lokasi,
+        deskripsi:draft.deskripsi,
+        urgensi:draft.urgensi,
+        foto_url:fotoUrl
+      })
+    }).then(function(r){
+      if(!r.ok){
+        return r.json().catch(function(){return {};}).then(function(j){
+          var e=new Error(j.error||'Database belum dapat menyimpan laporan.');
+          e.stage='db';
+          throw e;
+        });
+      }
+      return r.json();
+    });
+  }).then(function(saved){
+    wait.remove();
+    setBusy(false);
+    var est=draft.urgensi;
+    pendingDraft=null; localDraft=null; chatHistory=[];
+    clearPhoto(true);
+    say(chatMode==='ringkas'?'Tercatat. Ini kode tiketmu:':'Laporan berhasil disimpan! Berikut ringkasan tiketmu:','bot');
+    sayTicketCard(saved,est);
+    addMyTicket(saved.kode_tiket);
+    loadTickets();
+    showChips([{label:'Buat laporan baru',onClick:resetConversation}],'');
+  }).catch(function(err){
+    wait.remove();
+    setBusy(false);
+    if(err && err.status===422){
+      clearPhoto(false);
+      draft._uploadedUrl=null;
+      say(err.message,'bot warn');
+      offerPendingActions(false,true);
+      return;
+    }
+    if(err && err.stage==='db'){
+      say('Laporan belum tersimpan ke database: '+err.message,'bot warn');
+      showChips([
+        {label:'Coba simpan ulang',onClick:function(){commitPendingDraft(skipPhoto);}},
+        {label:'Batalkan laporan',onClick:function(){
+          pendingDraft=null; clearPhoto(false);
+          say('Laporan dibatalkan.','bot');
+          showChips([{label:'Buat laporan baru',onClick:resetConversation}],'');
+        }}
+      ],'Pilih langkah berikutnya:');
+      return;
+    }
+    say((err && err.message ? err.message : 'Foto gagal diunggah.')+' Laporan belum dikirim agar kamu bisa mencoba ulang atau lanjut tanpa foto.','bot warn');
+    offerPendingActions(true,true);
+  });
+}
+
 function handleLocal(text){
-  text=text.trim(); if(!text) return;
-  say(text,'me'); inp.value=''; chips.innerHTML='';
-  if(text==='Buat laporan baru'||(draft&&draft.done)){ draft=null; if(text==='Buat laporan baru'){start();return;} }
-  if(!draft){
-    var kat=null;
+  if(!localDraft){
+    var kat='Lainnya';
     for(var i=0;i<KAT.length;i++){ if(KAT[i][1].test(text)){kat=KAT[i][0];break;} }
     var m=text.match(LOK);
     var urg=URG_T.test(text)?'Tinggi':(URG_R.test(text)?'Rendah':'Sedang');
-    draft={kat:kat,lok:m?m[0].trim():null,desk:text,urg:urg};
-    if(!draft.kat){ draft.kat='Lainnya'; }
-  }else if(draft.needLok){
-    draft.lok=text; draft.needLok=false;
+    localDraft={kategori:kat,lokasi:m?m[0].trim():'',deskripsi:text.slice(0,200),urgensi:urg};
+  }else if(localDraft.needLok){
+    localDraft.lokasi=text.slice(0,80);
+    localDraft.needLok=false;
   }
-  if(!draft.lok){
-    draft.needLok=true;
-    setTimeout(function(){
-      say(chatMode==='ringkas'
-        ? 'Kategori: '+draft.kat+'. Lokasinya di mana?'
-        : 'Kategori terdeteksi: '+draft.kat+'. Di mana lokasinya? Sebutkan gedung atau ruangannya.','bot');
-    },350);
+  if(!localDraft.lokasi){
+    localDraft.needLok=true;
+    say(chatMode==='ringkas'
+      ?'Kategori '+localDraft.kategori+'. Lokasinya di mana?'
+      :'Kategori terdeteksi: '+localDraft.kategori+'. Di gedung atau ruangan mana kerusakan ini terjadi?','bot');
     return;
   }
-  setTimeout(finish,450);
+  pendingDraft=localDraft;
+  localDraft=null;
+  commitPendingDraft(false);
 }
-/* ---------- Chatbot terhubung AI (lewat /api/chat), cadangan: simulasi ---------- */
-var chatHistory=[], useLocal=false, busy=false;
-var chatMode='detail'; // 'detail' = jawaban lengkap (perilaku lama), 'ringkas' = singkat seperti manusia
 
-function saveTicket(l){
-  chatHistory=[];
-  createTicket({kat:l.kategori,lok:l.lokasi,desk:l.deskripsi,urg:l.urgensi},function(id){
-    if(chatMode==='ringkas') say('Laporan masuk. Kode tiket: '+id+'.','bot');
-    else say('Kode tiket: '+id+'\nKategori: '+l.kategori+'\nLokasi: '+l.lokasi+'\nUrgensi: '+l.urgensi+'\n\nLaporan sudah masuk ke dashboard pengelola.','bot');
-    setChips(['Buat laporan baru']);
+function handleAction(text){
+  if(text==='Buat laporan baru'){ resetConversation(); return; }
+  handle(text);
+}
+
+function handle(text){
+  text=String(text||'').trim();
+  if(!text || busy) return;
+  if(pendingDraft){
+    inp.value='';
+    if(/^batal$/i.test(text)){
+      pendingDraft=null; clearPhoto(false);
+      say('Laporan dibatalkan. Silakan tulis aduan baru.','bot');
+      showChips([{label:'Buat laporan baru',onClick:resetConversation}],'');
+      return;
+    }
+    say('Pilih salah satu tombol di bawah untuk menyelesaikan atau membatalkan laporan yang tertunda terlebih dahulu.','bot warn');
+    return;
+  }
+  say(text,'me');
+  inp.value='';
+  hideChips();
+
+  if(localDraft){
+    handleLocal(text);
+    return;
+  }
+
+  chatHistory.push({role:'user',content:text});
+  setBusy(true);
+  var wait=say('Mengetik...','bot');
+  fetch('/api/chat',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({messages:chatHistory,mode:chatMode})
+  }).then(function(r){
+    if(!r.ok) return r.json().catch(function(){return {};}).then(function(j){throw new Error(j.error||('HTTP '+r.status));});
+    return r.json();
+  }).then(function(d){
+    wait.remove();
+    setBusy(false);
+    setModeLabel();
+    chatHistory.push({role:'assistant',content:d.reply});
+    say(d.reply,'bot');
+    if(d.laporan){
+      pendingDraft=d.laporan;
+      commitPendingDraft(false);
+    }
+  }).catch(function(){
+    wait.remove();
+    setBusy(false);
+    chatHistory=[];
+    setModeLabel('mode simulasi sementara · kata kunci');
+    say('Layanan AI sedang sibuk, sementara menggunakan analisis kata kunci. Pesan laporan berikutnya akan otomatis mencoba AI lagi.','bot warn');
+    handleLocal(text);
   });
 }
 
 function setChatMode(m){
-  chatMode=(m==='ringkas')?'ringkas':'detail';
+  var next=m==='ringkas'?'ringkas':'detail';
+  if(next===chatMode) return;
+  if(busy){ toast('Tunggu proses selesai terlebih dahulu.'); return; }
+  if(pendingDraft){ toast('Selesaikan atau batalkan laporan tertunda terlebih dahulu.'); return; }
+  chatMode=next;
   var btns=document.querySelectorAll('.modesw button');
   for(var i=0;i<btns.length;i++){
     btns[i].setAttribute('aria-pressed',btns[i].getAttribute('data-mode')===chatMode?'true':'false');
   }
-  chatHistory=[]; draft=null; busy=false; useLocal=false;
   try{localStorage.setItem('lfMode',chatMode);}catch(e){}
-  clearPhoto(false);
-  msgs.innerHTML=''; chips.innerHTML='';
-  document.getElementById('mode').textContent='mode '+chatMode+' · chatbot AI';
+  msgs.innerHTML='';
+  hideChips();
   start();
+  say(chatMode==='ringkas'?'Mode singkat: jawaban pendek seperti orang sungguhan.':'Mode detail: jawaban lengkap dengan konfirmasi rinci.','bot');
 }
 
-function handle(text){
-  text=text.trim(); if(!text||busy) return;
-  if(text==='Buat laporan baru'){
-    say(text,'me'); inp.value=''; chips.innerHTML=''; chatHistory=[]; draft=null; start(); return;
-  }
-  if(useLocal){ handleLocal(text); return; }
-  var mine=say(text,'me'); inp.value=''; chips.innerHTML='';
-  chatHistory.push({role:'user',content:text});
-  busy=true;
-  var t0=performance.now();
-  var wait=say('Mengetik...','bot');
-  fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:chatHistory,mode:chatMode})})
-    .then(function(r){
-      if(!r.ok) return r.json().catch(function(){return {};}).then(function(j){ throw new Error(j.detail||j.error||('HTTP '+r.status)); });
-      return r.json();
-    })
-    .then(function(d){
-      wait.remove(); busy=false;
-      var tot=((performance.now()-t0)/1000).toFixed(1);
-      document.getElementById('mode').textContent='mode '+chatMode+' · total '+tot+' dtk'+(d.ms?' · AI '+(d.ms/1000).toFixed(1)+' dtk':'')+(d.model?' · '+d.model:'')+(d.think?' · pikir '+d.think+' token':'');
-      chatHistory.push({role:'assistant',content:d.reply});
-      say(d.reply,'bot');
-      if(d.laporan) saveTicket(d.laporan);
-    })
-    .catch(function(err){
-      wait.remove();
-       mine.remove(); busy=false; useLocal=true; chatHistory=[];
-      document.getElementById('mode').textContent='mode simulasi';
-      say(chatMode==='ringkas'
-        ? 'AI belum nyambung, jadi pakai mode simulasi.'
-        : 'AI belum tersambung, jadi chatbot memakai mode simulasi.\n\nAlasan: '+String((err&&err.message)||'tidak diketahui').slice(0,300),'bot');
-      handleLocal(text);
-    });
-}
-
-document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();handle(inp.value);});
-
+$('form').addEventListener('submit',function(e){e.preventDefault();handle(inp.value);});
 var modeBtns=document.querySelectorAll('.modesw button');
 for(var mi=0;mi<modeBtns.length;mi++){
-  modeBtns[mi].onclick=function(){
-    var m=this.getAttribute('data-mode');
-    if(m===chatMode) return;
-    setChatMode(m);
-    var label=(m==='ringkas')?'Mode singkat: jawaban pendek seperti orang sungguhan.':'Mode detail: jawaban lengkap dengan konfirmasi rinci.';
-    say(label,'bot');
-  };
+  modeBtns[mi].onclick=function(){setChatMode(this.getAttribute('data-mode'));};
 }
-
-document.getElementById('attach').onclick=function(){document.getElementById('foto').click();};
-document.getElementById('foto').onchange=function(){
+$('attach').onclick=function(){ if(!busy) $('foto').click(); };
+$('foto').onchange=function(){
   var f=this.files&&this.files[0]; if(!f) return;
   readPhoto(f,function(dataUrl){
-    if(photoBubble){photoBubble.remove();}
+    if(photoBubble) photoBubble.remove();
     pendingPhoto=dataUrl;
-    document.getElementById('prevImg').src=dataUrl;
-    document.getElementById('prev').hidden=false;
+    if(pendingDraft) pendingDraft._uploadedUrl=null;
+    $('prevImg').src=dataUrl;
+    $('prev').hidden=false;
     photoBubble=sayImage(dataUrl);
-    say('Foto diterima. Foto akan ikut tersimpan ke laporan setelah laporan selesai dibuat. Silakan lanjut ceritakan masalahnya.','bot');
+    if(pendingDraft){
+      say('Foto baru siap. Klik tombol di bawah untuk menyimpan laporan beserta foto ini.','bot');
+      showChips([
+        {label:'Simpan dengan foto baru',onClick:function(){commitPendingDraft(false);}},
+        {label:'Kirim tanpa foto',onClick:function(){commitPendingDraft(true);}},
+        {label:'Batalkan laporan',onClick:function(){
+          pendingDraft=null; clearPhoto(false);
+          say('Laporan dibatalkan.','bot');
+          showChips([{label:'Buat laporan baru',onClick:resetConversation}],'');
+        }}
+      ],'Pilih langkah berikutnya:');
+    }else{
+      say('Foto siap dilampirkan. Foto akan diperiksa otomatis saat laporan selesai dicatat.','bot');
+    }
   });
 };
-document.getElementById('prevX').onclick=function(){clearPhoto(false);};
-document.getElementById('lb').onclick=function(){this.hidden=true;};
-document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').hidden=true;});
-// Gaya jawaban terakhir tetap tersimpan di browser ini
+$('prevX').onclick=function(){
+  clearPhoto(false);
+  if(pendingDraft) pendingDraft._uploadedUrl=null;
+};
+
+/* ---------- Inisialisasi ---------- */
 try{
   if(localStorage.getItem('lfMode')==='ringkas'){
     chatMode='ringkas';
     var sb=document.querySelectorAll('.modesw button');
-    for(var si=0;si<sb.length;si++) sb[si].setAttribute('aria-pressed',sb[si].getAttribute('data-mode')===chatMode?'true':'false');
-    document.getElementById('mode').textContent='mode ringkas · chatbot AI';
+    for(var si=0;si<sb.length;si++){
+      sb[si].setAttribute('aria-pressed',sb[si].getAttribute('data-mode')===chatMode?'true':'false');
+    }
   }
 }catch(e){}
-renderFilters();renderRows();start();loadTickets();
-
-/* ---------- PPT-style slide reveal ---------- */
-(function(){
-  var slides=document.querySelectorAll('.hero, .sec, footer');
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting) e.target.classList.add('in-view');
-    });
-  },{threshold:0.15});
-  slides.forEach(function(s){io.observe(s);});
-})();
+renderMyTickets();
+renderPubFilters();
+start();
+loadTickets();
 </script>
 </body>
 </html>
