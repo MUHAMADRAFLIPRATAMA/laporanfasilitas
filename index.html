@@ -33,7 +33,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-snap-type:y mandatory;overflow-y:scroll}
-body{margin:0;background:var(--bg) url('umy.jpeg') no-repeat center center fixed;background-size:cover;color:var(--ink);font-family:var(--font-b);font-size:17px;line-height:1.65}
+body{margin:0;background:var(--bg) url('logo-fix-512.png') no-repeat center center fixed;background-size:cover;color:var(--ink);font-family:var(--font-b);font-size:17px;line-height:1.65}
 h1,h2,h3{font-family:var(--font-h);font-weight:500;margin:0;line-height:1.15}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -338,6 +338,136 @@ footer.in-view{
   opacity:1;
   transform:translateY(0);
 }
+
+/* ============ UI/UX refinement ============ */
+/* Gunakan alur scroll biasa agar seluruh konten selalu dapat dibaca. */
+html{scroll-behavior:smooth;scroll-snap-type:none;overflow-y:auto;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:hidden}
+body::before{background:radial-gradient(60vmax 60vmax at 8% 4%,var(--blob1),transparent 65%),radial-gradient(55vmax 55vmax at 96% 20%,var(--blob2),transparent 65%),radial-gradient(60vmax 60vmax at 70% 100%,var(--blob3),transparent 65%)}
+.wrap{max-width:1160px;padding:0 28px}
+
+/* Header dan navigasi */
+header.top{background:var(--surface);border-top:3px solid var(--gold);border-bottom:1px solid var(--line);box-shadow:0 4px 20px rgba(31,27,24,.06)}
+header.top .wrap{position:relative;min-height:72px;height:auto}
+.brand{gap:12px}
+.brand b{font-size:1.1rem}
+.brand small{font-size:.62rem;letter-spacing:.06em}
+.logo img{height:42px;object-fit:contain}
+:root[data-theme="dark"] .logo img{filter:brightness(0) invert(1);opacity:.92}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo img{filter:brightness(0) invert(1);opacity:.92}}
+nav{gap:20px;align-items:center}
+nav a{padding:8px 0;font-size:.86rem;font-weight:500}
+nav a:hover{color:var(--accent)}
+.theme,.menu-toggle{min-height:40px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.theme:hover,.menu-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.menu-toggle{display:none;align-items:center;justify-content:center}
+
+/* Hero: gambar kampus hanya aksen, bukan latar belakang teks. */
+.hero{position:relative;isolation:isolate;display:block;min-height:0;margin:32px auto 0;padding:56px;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 50px rgba(31,27,24,.10);opacity:1;transform:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,var(--surface) 12%,transparent 100%),url('umy.jpeg') center/cover no-repeat;opacity:.16}
+.hero .grid{position:relative;z-index:1;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5vw,3.65rem)}
+.lead{color:var(--muted);font-size:1.05rem;line-height:1.7}
+.meta{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;line-height:1.7}
+.meta b{color:var(--ink)}
+
+/* Kartu dan chatbot dengan kontras yang konsisten di mode terang/gelap. */
+.chat{height:500px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 32px rgba(31,27,24,.10)}
+.chat-head{padding:16px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.chat-head span{font-size:.72rem}
+.modesw{background:var(--soft);border:1px solid var(--line)}
+.modesw button{min-height:32px;padding:6px 12px;font-size:.75rem}
+.modesw button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.msgs{padding:18px}
+.m{font-size:.92rem;line-height:1.55}
+.m.bot{background:var(--soft);border:1px solid var(--line);box-shadow:none}
+.m.me{box-shadow:none}
+.chip{min-height:34px;padding:6px 13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:none}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chat input{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:none}
+.btn{min-height:44px;padding:10px 18px;border-radius:12px;box-shadow:none}
+.prev{background:var(--soft);border-top:1px solid var(--line)}
+
+/* Section menggunakan spacing normal, bukan slide penuh yang menyembunyikan isi. */
+.sec{display:block;min-height:0;padding:80px 0;border-top:1px solid var(--line)}
+.sec .grid{grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
+.sec h2{font-size:clamp(1.65rem,3vw,2.1rem)}
+.sec .intro{font-size:.95rem}
+.sec .grid>*,.col,.cols>.col,.wk,.weeks>.wk,.tools div,.tools>div,.person,.slide-el,footer{opacity:1;transform:none}
+.cols{gap:24px}
+.col{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(31,27,24,.06)}
+.col h3{font-size:1.25rem}
+.col p,.plain li{color:var(--muted)}
+.plain li{border-bottom:1px solid var(--line)}
+.weeks{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wk{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(31,27,24,.06)}
+.wk p{color:var(--muted)}
+.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.tools div{padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:none}
+.tools span{color:var(--muted)}
+.person{grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) auto;gap:16px;padding:14px 18px;margin-bottom:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:none}
+.person .role{color:var(--accent)}
+.person .nim{color:var(--muted)}
+
+/* Dashboard tetap bisa digeser horizontal pada layar kecil. */
+.tblwrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(31,27,24,.06);-webkit-overflow-scrolling:touch}
+.tbl{min-width:760px}
+.tbl th{background:var(--soft);color:var(--muted)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line)}
+.empty{color:var(--muted)}
+footer{display:block;min-height:0;padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .hero{padding:40px}
+  .hero .grid{grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:28px}
+  .sec .grid{grid-template-columns:190px minmax(0,1fr);gap:28px}
+}
+@media(max-width:900px){
+  .menu-toggle{display:inline-flex}
+  nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:10;flex-direction:column;align-items:stretch;gap:4px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 36px rgba(31,27,24,.16)}
+  nav.open{display:flex}
+  nav a{padding:10px 12px;border-radius:8px}
+  nav a:hover{background:var(--soft)}
+  .hero{max-width:760px;padding:40px}
+  .hero .grid{grid-template-columns:1fr;gap:32px}
+  .sec{padding:56px 0}
+  .sec .grid{grid-template-columns:1fr;gap:24px}
+  .weeks{grid-template-columns:1fr}
+}
+@media(max-width:1000px) and (min-width:901px){
+  .menu-toggle{display:inline-flex}
+  nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:10;flex-direction:column;align-items:stretch;gap:4px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 36px rgba(31,27,24,.16)}
+  nav.open{display:flex}
+  nav a{padding:10px 12px;border-radius:8px}
+  nav a:hover{background:var(--soft)}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  header.top .wrap{min-height:64px;gap:8px}
+  .brand{gap:8px;min-width:0}
+  .logo img{height:34px}
+  .brand b{font-size:.95rem}
+  .brand small{display:none}
+  .theme,.menu-toggle{min-height:36px;padding:7px 10px;font-size:.72rem}
+  .hero{margin:16px auto 0;padding:28px 20px;border-radius:20px}
+  .hero h1{font-size:clamp(2rem,10vw,2.8rem)}
+  .lead{font-size:.95rem;line-height:1.65}
+  .meta{font-size:.82rem}
+  .chat{height:430px;border-radius:16px}
+  .chat-head{flex-direction:column;align-items:flex-start;padding:12px 14px}
+  .modesw{align-self:flex-start}
+  .chat form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:10px}
+  .chat form .btn{grid-column:1/-1;width:100%}
+  .chat input{padding:10px;font-size:.85rem}
+  .chips{padding:0 12px 10px}
+  .sec{padding:44px 0}
+  .cols{grid-template-columns:1fr;gap:16px}
+  .col{padding:18px}
+  .tools{grid-template-columns:1fr}
+  .person{grid-template-columns:1fr;gap:2px;padding:12px 14px}
+  .tbl{min-width:720px}
+  footer{padding:28px 0 40px}
+}
 </style>
 </head>
 <body>
@@ -348,7 +478,7 @@ footer.in-view{
       <span class="logo"><img src="logo-fix-512.png" alt="Logo Universitas Muhammadiyah Yogyakarta" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="sun"><svg viewBox="0 0 100 100" width="36" height="36" aria-hidden="true"><circle cx="50" cy="50" r="19" fill="currentColor"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="50" y1="24" x2="50" y2="6" transform="rotate(0 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(30 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(60 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(90 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(120 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(150 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(180 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(210 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(240 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(270 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(300 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(330 50 50)"/></g></svg></span></span>
       <span><b>LaporFasilitas</b><small>Universitas Muhammadiyah Yogyakarta</small></span>
     </a>
-    <nav>
+    <nav id="mainNav" aria-label="Navigasi utama">
       <a href="#dashboard">Dashboard</a>
       <a href="#latar">Latar belakang</a>
       <a href="#lingkup">Ruang lingkup</a>
@@ -358,6 +488,7 @@ footer.in-view{
       <a href="#tim">Tim</a>
     </nav>
     <button class="theme" id="theme" type="button" aria-label="Ganti mode terang atau gelap">Mode gelap</button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Buka navigasi">Menu</button>
   </div>
 </header>
 
@@ -540,6 +671,22 @@ footer.in-view{
     label();
   });
   label();
+})();
+
+/* ---------- Navigasi mobile ---------- */
+(function(){
+  var toggle=document.getElementById('menuToggle'), nav=document.getElementById('mainNav');
+  if(!toggle||!nav) return;
+  function setOpen(open){
+    nav.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Tutup navigasi':'Buka navigasi');
+    toggle.textContent=open?'Tutup':'Menu';
+  }
+  toggle.addEventListener('click',function(){setOpen(!nav.classList.contains('open'));});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+  window.addEventListener('resize',function(){if(window.innerWidth>900)setOpen(false);});
 })();
 
 /* ---------- Data & dashboard ---------- */
