@@ -2,40 +2,51 @@
 // Kunci API disimpan di Environment Variables Vercel, tidak pernah dikirim ke browser.
 //
 // Variabel yang dipakai:
-//   AI_PROVIDER        "anthropic" (default), "gemini", atau "huggingface"
-//   GEMINI_API_KEY     wajib jika provider = gemini
+//   AI_PROVIDER            "gemini" (default), "anthropic", atau "huggingface"
+//   GEMINI_API_KEY         wajib jika provider = gemini
 //   GEMINI_THINKING_BUDGET opsional, isi 0 untuk mempercepat (jika model mendukung)
-//   GEMINI_MODEL       opsional, default gemini-flash-latest (alias model Flash terbaru)
-//   ANTHROPIC_API_KEY  wajib jika provider = anthropic
-//   ANTHROPIC_MODEL    opsional, default claude-haiku-5-5
-//   HF_TOKEN           wajib jika provider = huggingface
-//   HF_MODEL           wajib jika provider = huggingface (nama model di Hugging Face)
+//   GEMINI_MODEL           opsional, default otomatis memilih Flash-Lite/Flash tercepat
+//   ANTHROPIC_API_KEY      wajib jika provider = anthropic
+//   ANTHROPIC_MODEL        opsional, default claude-haiku-5-5 (cek nama model valid di Vercel bila memakai Anthropic)
+//   HF_TOKEN               wajib jika provider = huggingface
+//   HF_MODEL               wajib jika provider = huggingface
+//   DEBUG_ERRORS           opsional: "true" untuk menampilkan detail error saat debugging
+
+const crypto = require('crypto');
+
+const KATEGORI = ['AC', 'Proyektor', 'Wi-Fi', 'Listrik', 'Air & toilet', 'Furnitur', 'Lainnya'];
+const URGENSI = ['Rendah', 'Sedang', 'Tinggi'];
+const HAZARD_RE = /korsleting|konslet|percikan\s*api|percikan|keluar\s+api|terbakar|asap|tersengat|kesetrum|banjir|bocor\s+besar|ambruk|roboh|gas\s+bocor/i;
 
 const INTI = `Kamu adalah chatbot LaporFasilitas, asisten untuk mahasiswa yang melaporkan kerusakan fasilitas kampus.
 
 Tugasmu mengumpulkan tiga hal:
-1. kategori fasilitas: AC, Proyektor, Wi-Fi, Listrik, Air & toilet, Furnitur, atau Lainnya
+1. kategori fasilitas: pilih PERSIS satu dari: AC, Proyektor, Wi-Fi, Listrik, Air & toilet, Furnitur, Lainnya
 2. lokasi: gedung atau ruangan
 3. deskripsi masalah
 
 Tanyakan satu hal yang masih kurang dalam satu giliran. Jangan menanyakan hal yang sudah diketahui.
 
-Setelah ketiganya jelas, tentukan urgensi:
-- Tinggi: ada bahaya keselamatan (korsleting, percikan api, bocor besar, banjir) atau fasilitas mati total sehingga perkuliahan terganggu
-- Sedang: mengganggu tetapi masih ada alternatif
-- Rendah: masalah ringan atau kosmetik
+Aturan normalisasi lokasi (rapikan otomatis saat mengisi JSON):
+- Gunakan huruf kapital rapi: "ruang 301" atau "ruangan 301" -> "Ruang 301"; "lab komputer 2" -> "Lab Komputer 2"; "gedung a ruang 301" -> "Gedung A Ruang 301"; "f4.0111" -> "F4.0111".
+- Pertahankan informasi gedung/lantai jika pengguna menyebutkannya.
 
-Balas HANYA dengan JSON, tanpa teks lain dan tanpa blok kode.
+Rubrik penentuan urgensi (HARUS konsisten):
+- Tinggi: ada bahaya keselamatan (korsleting, percikan api, asap, tersengat listrik, kebocoran besar, banjir, plafon/pintu ambruk) ATAU fasilitas utama ruang kelas/lab mati total sehingga aktivitas kuliah langsung terhenti (contoh: "AC mati total di Ruang 301", "Proyektor mati total", "Listrik ruang padam").
+- Sedang: fungsi terganggu cukup nyata tetapi kegiatan masih bisa berjalan atau masih ada alternatif (contoh: "Proyektor gambarnya buram/redup", "Wi-Fi lambat atau sering putus", "AC kurang dingin/berisik", "Keran menetes/kecil", "Satu kursi/meja patah").
+- Rendah: masalah ringan, perlengkapan habis pakai, kebersihan, atau estetika/kosmetik (contoh: "Sabun cuci tangan habis", "Tisu habis", "Dinding kotor/tergores", "Kursi sedikit goyang", "Cat mengelupas").
+
+Balas HANYA dengan JSON valid, tanpa teks lain dan tanpa blok kode.
 Jika data belum lengkap: {"reply":"...","laporan":null}
 Jika data sudah lengkap: {"reply":"...","laporan":{"kategori":"...","lokasi":"...","deskripsi":"...","urgensi":"Rendah|Sedang|Tinggi"}}
-Saat data lengkap, isi reply dengan konfirmasi singkat bahwa laporan dicatat. Jangan membuat kode tiket sendiri, kode dibuat oleh sistem.
+Saat data lengkap, isi reply dengan konfirmasi bahwa laporan dicatat. Jangan membuat kode tiket sendiri karena kode dibuat oleh server.
 Jika pesan tidak berkaitan dengan fasilitas kampus, arahkan kembali dengan sopan.`;
 
-// Gaya jawaban per mode. "detail" = perilaku lama, "ringkas" = singkat seperti orang sungguhan.
+// Gaya jawaban per mode (data inti yang dikumpulkan tetap sama).
 const GAYA = {
-  detail: `Gaya bicara: gunakan bahasa Indonesia yang santai, singkat, dan ramah. Kalimat utuh dan jelas, boleh dua sampai tiga kalimat.`,
+  detail: `Gaya bicara: gunakan bahasa Indonesia yang ramah, santai, dan jelas. Gunakan kalimat utuh sepanjang dua sampai tiga kalimat.`,
 
-  ringkas: `Gaya bicara seperti orang sungguhan yang membalas chat sambil buru-buru: bahasa Indonesia sehari-hari, langsung ke inti.
+  ringkas: `Gaya bicara seperti orang sungguhan yang membalas chat cepat: bahasa Indonesia sehari-hari, langsung ke inti.
 Aturan wajib:
 - Maksimal 2 kalimat pendek, idealnya 1 kalimat, total di bawah 25 kata.
 - Tanpa salam pembuka, tanpa penutup, tanpa basa-basi, tanpa emoji, tanpa tanda seru berlebihan.
@@ -46,11 +57,17 @@ Aturan wajib:
 - Jika pesan di luar topik fasilitas, arahkan balik dengan satu kalimat singkat.`,
 };
 
+function sha(v) {
+  return crypto.createHash('sha256').update(String(v)).digest();
+}
+
+function delay(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
 function systemPrompt(mode) {
   return INTI + '\n\n' + GAYA[mode === 'ringkas' ? 'ringkas' : 'detail'];
 }
-
-const URGENSI = ['Rendah', 'Sedang', 'Tinggi'];
 
 function cleanMessages(messages) {
   if (!Array.isArray(messages)) return [];
@@ -62,30 +79,42 @@ function cleanMessages(messages) {
   return out;
 }
 
+function cleanText(v, max) {
+  return String(v == null ? '' : v).trim().replace(/\s+/g, ' ').slice(0, max);
+}
+
 function parseReply(text) {
-  const match = text.match(/\{[\s\S]*\}/);
+  const match = String(text || '').match(/\{[\s\S]*\}/);
   try {
-    const j = JSON.parse(match ? match[0] : text);
+    const j = JSON.parse(match ? match[0] : String(text || ''));
     const reply = typeof j.reply === 'string' && j.reply.trim() ? j.reply.trim() : 'Maaf, bisa diulangi?';
     let laporan = null;
     const l = j.laporan;
     if (l && l.kategori && l.lokasi && l.deskripsi) {
-      laporan = {
-        kategori: String(l.kategori).slice(0, 40),
-        lokasi: String(l.lokasi).slice(0, 80),
-        deskripsi: String(l.deskripsi).slice(0, 200),
-        urgensi: URGENSI.includes(l.urgensi) ? l.urgensi : 'Sedang',
-      };
+      const katRaw = cleanText(l.kategori, 40);
+      const lokasi = cleanText(l.lokasi, 80);
+      const deskripsi = cleanText(l.deskripsi, 200);
+      let urgensi = URGENSI.includes(l.urgensi) ? l.urgensi : 'Sedang';
+      if (HAZARD_RE.test(deskripsi)) urgensi = 'Tinggi';
+
+      if (lokasi && deskripsi) {
+        laporan = {
+          kategori: KATEGORI.includes(katRaw) ? katRaw : 'Lainnya',
+          lokasi,
+          deskripsi,
+          urgensi,
+        };
+      }
     }
     return { reply, laporan };
   } catch (e) {
-    return { reply: text.trim() || 'Maaf, bisa diulangi?', laporan: null };
+    return { reply: String(text || '').trim() || 'Maaf, bisa diulangi?', laporan: null };
   }
 }
 
 async function callClaude(messages, sys, info) {
   if (!process.env.ANTHROPIC_API_KEY) {
-    throw new Error('ANTHROPIC_API_KEY belum terbaca di server (cek nama variabel dan Redeploy)');
+    throw new Error('ANTHROPIC_API_KEY belum terbaca di server');
   }
   const model = process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5';
   const ctrl = new AbortController();
@@ -100,7 +129,7 @@ async function callClaude(messages, sys, info) {
         'anthropic-version': '2023-06-01',
       },
       signal: ctrl.signal,
-      body: JSON.stringify({ model, max_tokens: 400, system: sys, messages }),
+      body: JSON.stringify({ model, max_tokens: 400, temperature: 0.1, system: sys, messages }),
     });
   } catch (e) {
     if (e && e.name === 'AbortError') throw new Error('Claude terlalu lama menjawab (lebih dari 20 detik)');
@@ -115,26 +144,41 @@ async function callClaude(messages, sys, info) {
 }
 
 async function callHuggingFace(messages, sys) {
-  const r = await fetch('https://router.huggingface.co/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      authorization: 'Bearer ' + process.env.HF_TOKEN,
-    },
-    body: JSON.stringify({
-      model: process.env.HF_MODEL,
-      max_tokens: 400,
-      messages: [{ role: 'system', content: sys }, ...messages],
-    }),
-  });
+  if (!process.env.HF_TOKEN || !process.env.HF_MODEL) {
+    throw new Error('HF_TOKEN atau HF_MODEL belum terbaca di server');
+  }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20000);
+  let r;
+  try {
+    r = await fetch('https://router.huggingface.co/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        authorization: 'Bearer ' + process.env.HF_TOKEN,
+      },
+      signal: ctrl.signal,
+      body: JSON.stringify({
+        model: process.env.HF_MODEL,
+        max_tokens: 400,
+        temperature: 0.1,
+        messages: [{ role: 'system', content: sys }, ...messages],
+      }),
+    });
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw new Error('Hugging Face terlalu lama menjawab (lebih dari 20 detik)');
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
   if (!r.ok) throw new Error('Hugging Face API ' + r.status + ': ' + (await r.text()));
   const d = await r.json();
   return d.choices[0].message.content;
 }
 
-let autoModel = null; // model cadangan yang terbukti jalan
-let autoUntil = 0;    // sampai kapan model cadangan dipakai (ms sejak epoch)
-const goodIdx = {};   // variasi pengaturan yang terbukti diterima, per model
+let autoModel = null;
+let autoUntil = 0;
+const goodIdx = {};
 
 async function listModels(signal) {
   const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100', {
@@ -148,9 +192,10 @@ async function listModels(signal) {
     .map((m) => String(m.name).replace(/^models\//, ''));
 }
 
-// Urutan cadangan: Flash-Lite stabil, Flash stabil, lalu versi preview
 function rankModels(names) {
-  const ok = names.filter((n) => /^gemini/.test(n) && /flash/.test(n) && !/tts|image|live|embed|audio|native|robotics|computer|thinking|learnlm/i.test(n));
+  const ok = names.filter(
+    (n) => /^gemini/.test(n) && /flash/.test(n) && !/tts|image|live|embed|audio|native|robotics|computer|thinking|learnlm/i.test(n)
+  );
   const stable = ok.filter((n) => !/preview|exp/i.test(n));
   const pre = ok.filter((n) => /preview|exp/i.test(n));
   const lite = (arr) => arr.filter((n) => /flash-lite/.test(n));
@@ -159,17 +204,17 @@ function rankModels(names) {
 }
 
 async function callGemini(messages, sys, info) {
-  const base = { maxOutputTokens: 600, responseMimeType: 'application/json' };
+  const baseNoTemp = { maxOutputTokens: 600, responseMimeType: 'application/json' };
+  const base = { ...baseNoTemp, temperature: 0.1 };
   const TMO = Number(process.env.GEMINI_TIMEOUT_MS) || 12000;
 
-  // Percobaan pertama meminta proses berpikir seminimal mungkin (model Gemini 3: thinkingLevel),
-  // lalu thinkingBudget 0 (model Gemini 2.5), lalu tanpa pengaturan berpikir sama sekali.
   const variants = [];
   const tb = process.env.GEMINI_THINKING_BUDGET;
   if (tb !== undefined && tb !== '') variants.push({ ...base, thinkingConfig: { thinkingBudget: Number(tb) } });
   variants.push({ ...base, thinkingConfig: { thinkingLevel: process.env.GEMINI_THINKING_LEVEL || 'minimal' } });
   variants.push({ ...base, thinkingConfig: { thinkingBudget: 0 } });
   variants.push(base);
+  variants.push(baseNoTemp);
   variants.push({ maxOutputTokens: 600 });
 
   const makeBody = (cfg) => JSON.stringify({
@@ -221,7 +266,6 @@ async function callGemini(messages, sys, info) {
   } else if (process.env.GEMINI_MODEL) {
     model = process.env.GEMINI_MODEL;
   } else {
-    // Belum ada pilihan: ambil model Flash-Lite/Flash yang tersedia di akun ini (cenderung lebih cepat dan tidak sibuk)
     const avail = await listModels(AbortSignal.timeout(8000)).catch(() => null);
     const best = avail && rankModels(avail)[0];
     model = best || 'gemini-flash-latest';
@@ -231,7 +275,6 @@ async function callGemini(messages, sys, info) {
   const tried = [model + ': ' + out.status];
   let names = null;
 
-  // Model gagal/sibuk (400, 404, 429, 5xx, atau lambat): coba model cadangan yang tersedia di akun ini
   const retryable = (o) => !o.ok && (o.status === 'timeout' || [400, 404, 429, 500, 502, 503, 504].includes(o.status));
   if (retryable(out)) {
     const firstStatus = out.status;
@@ -241,7 +284,6 @@ async function callGemini(messages, sys, info) {
       const o2 = await tryModel(alt);
       tried.push(alt + ': ' + o2.status);
       if (o2.ok) {
-        // 400/404: model utama memang tidak cocok (pakai cadangan 24 jam); lainnya: sibuk sementara (5 menit)
         autoModel = alt;
         autoUntil = now + (firstStatus === 400 || firstStatus === 404 ? 86400000 : 300000);
         model = alt;
@@ -268,8 +310,8 @@ async function callGemini(messages, sys, info) {
   return parts.map((p) => p.text || '').join('');
 }
 
-// ---------- Alat uji kecepatan model (khusus pengelola) ----------
-// Buka: /api/chat?cek=KATA_SANDI_PENGELOLA  -> daftar model Flash beserta waktu jawabnya
+// Alat uji kecepatan model (khusus pengelola): /api/chat?cek=KATA_SANDI_PENGELOLA
+// Disarankan dihapus atau tidak disebarkan setelah model final dipilih.
 async function benchOne(model) {
   const t0 = Date.now();
   const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
@@ -322,27 +364,36 @@ async function benchAll() {
 }
 
 module.exports = async (req, res) => {
-  // Alat uji kecepatan: GET /api/chat?cek=KATA_SANDI_PENGELOLA
   if (req.method === 'GET' && req.query && req.query.cek !== undefined) {
     const admin = process.env.ADMIN_PASSWORD;
-    if (!admin || req.query.cek !== admin) return res.status(401).json({ error: 'Kata sandi salah atau ADMIN_PASSWORD belum diatur' });
+    const supplied = String(req.query.cek || '');
+    if (!admin) return res.status(403).json({ error: 'ADMIN_PASSWORD belum diatur di server' });
+    if (!crypto.timingSafeEqual(sha(supplied), sha(admin))) {
+      await delay(500);
+      return res.status(401).json({ error: 'Kata sandi salah' });
+    }
     try {
       const hasil = await benchAll();
       return res.status(200).json({
-        catatan: 'Pilih model dengan status 200 dan detik terkecil, lalu isi variabel GEMINI_MODEL di Vercel dengan nama modelnya.',
+        catatan: 'Pilih model dengan status 200 dan detik terkecil, lalu isi variabel GEMINI_MODEL di Vercel.',
         hasil,
       });
     } catch (e) {
-      return res.status(502).json({ error: 'Uji gagal', detail: String((e && e.message) || e).slice(0, 300) });
+      const body = { error: 'Uji gagal' };
+      if (process.env.DEBUG_ERRORS === 'true') body.detail = String((e && e.message) || e).slice(0, 300);
+      return res.status(502).json(body);
     }
   }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Gunakan metode POST' });
   }
+
   const messages = cleanMessages(req.body && req.body.messages);
   if (!messages.length) {
     return res.status(400).json({ error: 'Pesan kosong' });
   }
+
   try {
     const provider = (process.env.AI_PROVIDER || 'gemini').toLowerCase();
     const mode = String((req.body && req.body.mode) || '').toLowerCase() === 'ringkas' ? 'ringkas' : 'detail';
@@ -350,19 +401,21 @@ module.exports = async (req, res) => {
     const t0 = Date.now();
     const info = {};
     let text;
-     if (provider === 'gemini' && !process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY belum terbaca di server (cek nama variabel dan Redeploy)');
-     if (provider === 'gemini') text = await callGemini(messages, sys, info);
-     else if (provider === 'huggingface') text = await callHuggingFace(messages, sys);
-     else text = await callClaude(messages, sys, info);
+    if (provider === 'gemini' && !process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY belum terbaca di server');
+    if (provider === 'gemini') text = await callGemini(messages, sys, info);
+    else if (provider === 'huggingface') text = await callHuggingFace(messages, sys);
+    else text = await callClaude(messages, sys, info);
+
     const out = parseReply(text);
-    out.ms = Date.now() - t0; // lama waktu panggilan ke AI (milidetik)
+    out.ms = Date.now() - t0;
     out.model = info.model;
     out.think = info.think;
     out.mode = mode;
     return res.status(200).json(out);
   } catch (e) {
     console.error(e);
-    // detail ditampilkan untuk diagnosa; hapus baris detail ini kalau sudah berhasil dan mau dirilis
-    return res.status(502).json({ error: 'AI tidak dapat dihubungi', detail: String((e && e.message) || e).slice(0, 300) });
+    const body = { error: 'AI tidak dapat dihubungi' };
+    if (process.env.DEBUG_ERRORS === 'true') body.detail = String((e && e.message) || e).slice(0, 300);
+    return res.status(502).json(body);
   }
 };
