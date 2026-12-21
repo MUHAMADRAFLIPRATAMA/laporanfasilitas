@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tentang Proyek – LaporFasilitas</title>
+<meta name="description" content="Dokumentasi proyek LaporFasilitas, Kelompok 7 Teknologi Informasi Universitas Muhammadiyah Yogyakarta 2026.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2219%22 fill=%22%23C99A1D%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+try {
+  var _t = localStorage.getItem('lfTheme');
+  if (_t === 'dark' || _t === 'light') document.documentElement.setAttribute('data-theme', _t);
+} catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#FBF9F4; --surface:#FFFFFF; --ink:#1F1B18; --muted:#6B635B; --line:#E4DED3; --soft:#F3EEE3;
+  --accent:#7A1F2B; --gold:#C99A1D;
+  --blob1:rgba(201,154,29,.34); --blob2:rgba(190,70,90,.20); --blob3:rgba(110,165,225,.30);
+  --btn-soft-grad:linear-gradient(180deg,#FFFFFF 0%,#F3ECE0 100%);
+  --btn-soft-grad-hover:linear-gradient(180deg,#FFFFFF 0%,#EDE2CF 100%);
+  --btn-soft-shadow:0 3px 10px rgba(70,50,30,.08),inset 0 1px 0 rgba(255,255,255,.95);
+  --btn-soft-shadow-hover:0 6px 16px rgba(122,31,43,.14),inset 0 1px 0 #FFFFFF;
+  --font-h:"Merriweather",Georgia,"Times New Roman",serif;
+  --font-b:"Montserrat","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#151311; --surface:#1D1A17; --ink:#F2EDE4; --muted:#A89F93; --line:#34302A; --soft:#25211D;
+    --accent:#E3B341; --gold:#E3B341;
+    --blob1:rgba(227,179,65,.20); --blob2:rgba(170,45,70,.30); --blob3:rgba(60,95,170,.26);
+    --btn-soft-grad:linear-gradient(180deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.02) 100%);
+    --btn-soft-grad-hover:linear-gradient(180deg,rgba(227,179,65,.20) 0%,rgba(255,255,255,.04) 100%);
+    --btn-soft-shadow:0 4px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.14);
+    --btn-soft-shadow-hover:0 6px 18px rgba(0,0,0,.44),inset 0 1px 0 rgba(227,179,65,.32);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#151311; --surface:#1D1A17; --ink:#F2EDE4; --muted:#A89F93; --line:#34302A; --soft:#25211D;
+  --accent:#E3B341; --gold:#E3B341;
+  --blob1:rgba(227,179,65,.20); --blob2:rgba(170,45,70,.30); --blob3:rgba(60,95,170,.26);
+  --btn-soft-grad:linear-gradient(180deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.02) 100%);
+  --btn-soft-grad-hover:linear-gradient(180deg,rgba(227,179,65,.20) 0%,rgba(255,255,255,.04) 100%);
+  --btn-soft-shadow:0 4px 12px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.14);
+  --btn-soft-shadow-hover:0 6px 18px rgba(0,0,0,.44),inset 0 1px 0 rgba(227,179,65,.32);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60vmax 60vmax at 8% 4%,var(--blob1),transparent 65%),
+    radial-gradient(55vmax 55vmax at 96% 20%,var(--blob2),transparent 65%),
+    radial-gradient(60vmax 60vmax at 70% 100%,var(--blob3),transparent 65%)}
+h1,h2,h3{font-family:var(--font-h);font-weight:500;margin:0;line-height:1.15}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+header.top{position:sticky;top:0;z-index:10;background:var(--surface);border-top:3px solid var(--gold);border-bottom:1px solid var(--line);box-shadow:0 4px 20px rgba(31,27,24,.06)}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-right:auto}
+.logo img{height:42px;width:auto;display:block;object-fit:contain;border-radius:6px;padding:3px}
+.logo .logo-dark{display:none}
+:root[data-theme="dark"] .logo .logo-light{display:none}
+:root[data-theme="dark"] .logo .logo-dark{display:block}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .logo .logo-light{display:none}
+  :root:not([data-theme="light"]) .logo .logo-dark{display:block}
+}
+.brand b{font-family:var(--font-h);font-weight:600;font-size:1.1rem;display:block;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.pill-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background-color:var(--surface);background-image:var(--btn-soft-grad);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font:inherit;font-size:.82rem;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:var(--btn-soft-shadow);transition:transform .15s ease,box-shadow .18s ease,border-color .15s ease,color .15s ease,background-image .18s ease}
+.pill-btn:hover{border-color:var(--accent);color:var(--accent);background-image:var(--btn-soft-grad-hover);box-shadow:var(--btn-soft-shadow-hover);transform:translateY(-1px)}
+.pill-btn:active{transform:translateY(0) scale(.97)}
+
+.intro-hero{padding:52px 0 36px}
+.eyebrow{font-size:.88rem;letter-spacing:.01em;text-transform:none;color:var(--muted);font-weight:500;margin-bottom:14px;display:block}
+.eyebrow::before{content:none}
+.intro-hero h1{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:14px}
+.intro-hero p{color:var(--muted);font-size:1.02rem;max-width:65ch;margin:0;line-height:1.7}
+
+.sec{padding:72px 0;border-top:1px solid var(--line)}
+.sec-grid{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
+.no{display:block;color:var(--gold);font-family:var(--font-h);font-style:italic;font-size:1.05rem;margin-bottom:6px}
+.sec h2{font-size:clamp(1.65rem,3vw,2.1rem)}
+.sec .sub{color:var(--muted);font-size:.95rem;margin:10px 0 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cols.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(31,27,24,.06)}
+.card.out{border-style:dashed}
+.card h3{font-size:1.25rem;margin-bottom:10px}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.card small{display:block;color:var(--accent);font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.list{list-style:none;margin:0;padding:0;font-size:.95rem;color:var(--muted)}
+.list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0;padding-bottom:0}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.tools div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tools b{font-weight:600;display:block}
+.tools span{color:var(--muted);font-size:.93rem}
+.person{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) auto;gap:16px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.person b{font-family:var(--font-h);font-weight:500;font-size:1.15rem}
+.person .role{color:var(--accent);font-size:.93rem}
+.person .nim{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.foot-brand{display:flex;align-items:center;gap:14px}
+.foot-brand img{height:40px;width:auto;display:block;background:#fff;border-radius:8px;padding:3px}
+.foot-brand b{display:block;font-family:var(--font-h);font-weight:600;color:var(--ink);font-size:1.1rem;line-height:1.2}
+.sun{display:none;color:var(--gold);line-height:0}
+
+@media(max-width:900px){
+  .sec{padding:56px 0}
+  .sec-grid,.cols.three{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px}
+  header.top .wrap{min-height:64px;gap:8px}
+  .logo img{height:34px}
+  .brand b{font-size:.95rem}
+  .brand small,.hide-s{display:none}
+  .pill-btn{min-height:36px;padding:7px 10px;font-size:.72rem}
+  .sec{padding:44px 0}
+  .cols,.tools,.person{grid-template-columns:1fr;gap:14px}
+  .card{padding:18px}
+  .person{gap:2px;padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pill-btn{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="logo">
+        <img class="logo-light" src="logo-fix-512.png" alt="Logo LaporFasilitas">
+        <img class="logo-dark" src="logo-fix-dark.png" alt="Logo LaporFasilitas">
+      </span>
+      <span><b>LaporFasilitas</b><small>Dokumentasi Proyek</small></span>
+    </a>
+    <a class="pill-btn" href="index.html">Beranda</a>
+    <a class="pill-btn hide-s" href="admin.html">Admin</a>
+    <button class="pill-btn" id="theme" type="button" aria-label="Ganti mode terang atau gelap">Mode gelap</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro-hero">
+    <div class="eyebrow">Teknologi Informasi UMY · Kelompok 7 (2026)</div>
+    <h1>Tentang Proyek LaporFasilitas</h1>
+    <p>Proyek mata kuliah Manajemen Proyek, Program Studi Teknologi Informasi, Universitas Muhammadiyah Yogyakarta. Dosen Pengampu: <strong>Muhammad Abdul Haqi</strong>. Kelompok 7.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-grid">
+      <div><span class="no">01</span><h2>Latar belakang dan tujuan</h2><p class="sub">Tahap inisiasi proyek.</p></div>
+      <div class="cols">
+        <div class="card">
+          <h3>Latar belakang</h3>
+          <ul class="list">
+            <li>Pelaporan kerusakan fasilitas kampus (AC, proyektor, Wi-Fi, dan lainnya) masih manual, jalurnya tidak jelas, dan informasi lokasinya sering tidak lengkap.</li>
+            <li>Solusinya: aplikasi web berbasis AI chatbot sehingga mahasiswa cukup melapor lewat percakapan bahasa sehari-hari.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tujuan proyek</h3>
+          <ul class="list">
+            <li>Mempermudah pelaporan fasilitas kampus melalui percakapan AI.</li>
+            <li>Menentukan estimasi tingkat urgensi otomatis (Rendah, Sedang, Tinggi) dengan opsi koreksi pengelola.</li>
+            <li>Menyimpan laporan di basis data terpusat lengkap dengan kode tiket agar progres mudah dipantau.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-grid">
+      <div><span class="no">02</span><h2>Ruang lingkup</h2><p class="sub">Batas yang disepakati agar proyek selesai tepat waktu.</p></div>
+      <div class="cols">
+        <div class="card">
+          <h3>Termasuk dalam proyek</h3>
+          <ul class="list">
+            <li>Chatbot AI (mode Detail &amp; Singkat) untuk kategori, lokasi, deskripsi, dan kode tiket.</li>
+            <li>Penentuan urgensi otomatis + guardrail keselamatan + koreksi manual oleh pengelola.</li>
+            <li>Lacak tiket &amp; daftar laporan publik baca-saja tanpa login mahasiswa.</li>
+            <li>Panel pengelola terpisah dengan login, filter, ekspor CSV, dan hapus laporan.</li>
+            <li>Upload foto bukti opsional dengan pemeriksaan relevansi/privasi AI dan storage privat.</li>
+          </ul>
+        </div>
+        <div class="card out">
+          <h3>Di luar proyek</h3>
+          <ul class="list">
+            <li>Login/SSO terintegrasi dengan sistem akademik kampus.</li>
+            <li>Upload video bukti kerusakan.</li>
+            <li>Notifikasi otomatis lewat email atau WhatsApp.</li>
+            <li>Aplikasi mobile native (Android/iOS).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-grid">
+      <div><span class="no">03</span><h2>Jenis AI yang digunakan</h2><p class="sub">Tiga tugas AI lewat API serverless.</p></div>
+      <div class="cols three">
+        <div class="card"><h3>Conversational AI</h3><p>Menggerakkan alur obrolan chatbot yang memandu mahasiswa melengkapi aduan dalam mode Detail atau Singkat.</p></div>
+        <div class="card"><h3>Text classification</h3><p>Menganalisis aduan untuk menentukan kategori, merapikan penulisan lokasi, dan memberi estimasi urgensi awal.</p></div>
+        <div class="card"><h3>Image screening</h3><p>Memeriksa foto bukti sebelum disimpan untuk menolak gambar tidak relevan, wajah yang terlihat jelas, atau dokumen sensitif.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-grid">
+      <div><span class="no">04</span><h2>Metode kerja dan tools</h2></div>
+      <div>
+        <div class="cols">
+          <div class="card"><h3>Design Thinking</h3><p>Memahami masalah pelaporan mahasiswa dan merancang alur percakapan serta pemisahan peran user dan admin.</p></div>
+          <div class="card"><h3>Agile / Scrum ringan</h3><p>Pengembangan bertahap dalam siklus pendek: Backlog, Sprint, Review, lalu Perbaiki.</p></div>
+        </div>
+        <div class="tools">
+          <div><b>Canva dan Word</b><span>Proposal, dokumen kebutuhan, dan catatan pengujian.</span></div>
+          <div><b>Trello</b><span>Papan Kanban: backlog, tugas sprint, PIC, dan status pengerjaan.</span></div>
+          <div><b>GitHub &amp; Vercel</b><span>Repository kode, deployment serverless API, dan manajemen environment.</span></div>
+          <div><b>WhatsApp / Discord</b><span>Koordinasi harian dan rapat tim.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-grid">
+      <div><span class="no">05</span><h2>Rencana kerja</h2><p class="sub">Minggu 4 sampai 6.</p></div>
+      <div class="cols three">
+        <div class="card"><small>Minggu 4</small><h3>Validasi &amp; rancangan</h3><p>Observasi kebutuhan, proposal, desain UI/UX di Figma, dan flowchart percakapan chatbot.</p></div>
+        <div class="card"><small>Minggu 5</small><h3>Bangun sistem inti</h3><p>Tampilan web responsif, integrasi API AI (chatbot &amp; klasifikasi), serta database terpusat.</p></div>
+        <div class="card"><small>Minggu 6</small><h3>Uji coba &amp; evaluasi</h3><p>QA testing, evaluasi akurasi AI, validasi foto &amp; keamanan privasi, serta laporan akhir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-grid">
+      <div><span class="no">06</span><h2>Anggota tim</h2><p class="sub">Kelompok 7, Teknologi Informasi 2026.</p></div>
+      <div>
+        <div class="person"><b>Muhamad Rafli Pratama</b><span class="role">Project Manager</span><span class="nim">20240140003</span></div>
+        <div class="person"><b>Anandya Arlys</b><span class="role">AI &amp; Backend Engineer</span><span class="nim">20240140002</span></div>
+        <div class="person"><b>Rossa Kayla Isma Aziz</b><span class="role">Frontend Developer</span><span class="nim">20240140215</span></div>
+        <div class="person"><b>Faiq Rizky Maulana</b><span class="role">UI/UX Designer</span><span class="nim">20240140043</span></div>
+        <div class="person"><b>Danisha Novira Rausyanfikri</b><span class="role">Quality Assurance (QA)</span><span class="nim">20240140138</span></div>
+        <div class="person"><b>Devara Fadil Putra Antoro</b><span class="role">User Research &amp; Flow Designer</span><span class="nim">20250140026</span></div>
+        <div class="person"><b>Faisal Surya Atmaja</b><span class="role">System Analyst &amp; Documentation</span><span class="nim">20250140004</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <img src="logo-umy.png" alt="Logo Universitas Muhammadiyah Yogyakarta" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="sun"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><circle cx="50" cy="50" r="19" fill="currentColor"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><line x1="50" y1="24" x2="50" y2="6" transform="rotate(0 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(30 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(60 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(90 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(120 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(150 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(180 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(210 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(240 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(270 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(300 50 50)"/><line x1="50" y1="24" x2="50" y2="6" transform="rotate(330 50 50)"/></g></svg></span>
+      <div><b>Universitas Muhammadiyah Yogyakarta</b>Unggul dan Islami</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function isDark(){var t=root.getAttribute('data-theme');if(t)return t==='dark';return window.matchMedia('(prefers-color-scheme: dark)').matches;}
+  function label(){btn.textContent=isDark()?'Mode terang':'Mode gelap';}
+  btn.onclick=function(){
+    var next=isDark()?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('lfTheme',next);}catch(e){}
+    label();
+  };
+  label();
+})();
+</script>
+</body>
+</html>
